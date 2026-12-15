@@ -175,7 +175,17 @@
     var t = main.querySelector(".temoin.anim-carte");
     if (!t) return;
     var img = t.querySelector("img");
-    function go() { requestAnimationFrame(function () { t.classList.add("pret"); }); }
+    function go() {
+      requestAnimationFrame(function () {
+        // Décalage entre la place finale de la carte et le centre de l'écran.
+        var r = t.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+        var sc = Math.min(1.12, (vh * 0.78) / r.height);
+        t.style.setProperty("--dx", Math.round(vw / 2 - (r.left + r.width / 2)) + "px");
+        t.style.setProperty("--dy", Math.round(vh / 2 - (r.top + r.height / 2)) + "px");
+        t.style.setProperty("--s", sc.toFixed(3));
+        t.classList.add("pret");
+      });
+    }
     if (!img || img.complete) { go(); return; }
     var fait = false;
     function once() { if (!fait) { fait = true; go(); } }
