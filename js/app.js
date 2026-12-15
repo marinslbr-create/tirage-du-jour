@@ -196,11 +196,30 @@
       el.outerHTML = '<div class="encart-seul"><span class="surtitre">Premier événement</span><span class="grande">' + (p ? formatDate(p.date) : "Bientôt") + '</span><span class="petite">' + (p ? fr(p.moment) : "") + "</span></div>";
       return;
     }
-    el.innerHTML = passes.map(function (j, i) {
-      var vignette = j.carte ? miniCarte(j.carte) : lame("mini v3", "", "");
-      return '<li class="apparait" style="animation-delay:' + Math.min(0.1 + i * 0.04, 1).toFixed(2) + 's"><a class="archive" href="./?date=' + j.date + '">' + vignette +
-        '<span class="infos-arch"><span class="surtitre">' + formatDate(j.date, { jour: false }) + " · " + esc(j.moment) + '</span><span class="nom-carte">' + fr(j.carte ? j.carte.nom : j.titre || j.moment) + '</span><span class="sous">' + fr(j.titre || "Retirage") + "</span></span></a></li>";
-    }).join("");
+    var PAR_PAGE = 4, pages = Math.ceil(passes.length / PAR_PAGE);
+    var nav = document.createElement("nav");
+    nav.className = "pagination";
+    nav.setAttribute("aria-label", "Pagination des événements passés");
+    el.insertAdjacentElement("afterend", nav);
+    function afficher(page, focus) {
+      var debut = (page - 1) * PAR_PAGE;
+      el.innerHTML = passes.slice(debut, debut + PAR_PAGE).map(function (j, i) {
+        var vignette = j.carte ? miniCarte(j.carte) : lame("mini v3", "", "");
+        return '<li class="apparait" style="animation-delay:' + (0.05 + i * 0.06).toFixed(2) + 's"><a class="archive" href="./?date=' + j.date + '">' + vignette +
+          '<span class="infos-arch"><span class="surtitre">' + formatDate(j.date, { jour: false }) + " · " + esc(j.moment) + '</span><span class="nom-carte">' + fr(j.carte ? j.carte.nom : j.titre || j.moment) + '</span><span class="sous">' + fr(j.titre || "Retirage") + "</span></span></a></li>";
+      }).join("");
+      if (pages <= 1) { nav.hidden = true; return; }
+      nav.innerHTML =
+        '<button type="button" data-p="' + (page - 1) + '"' + (page === 1 ? " disabled" : "") + '>← Plus récents</button>' +
+        '<span class="pages">' + page + " / " + pages + "</span>" +
+        '<button type="button" data-p="' + (page + 1) + '"' + (page === pages ? " disabled" : "") + ">Plus anciens →</button>";
+      if (focus) el.closest("main").querySelector(".prochain + .prochain, #archives").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    nav.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-p]");
+      if (b && !b.disabled) afficher(parseInt(b.getAttribute("data-p"), 10), true);
+    });
+    afficher(1, false);
   }
 
   /* ---------- Inscription ---------- */
