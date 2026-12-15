@@ -343,3 +343,13 @@ main{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;paddi
   .positions[style*="--n:1"] .lame{max-width:120px}
   .pagination{margin-top:-24px}
 }
+
+/* Concept : titre sur toute la largeur (2 lignes max), trio sans filets individuels */
+.concept-intro{grid-template-columns:1fr;gap:24px;align-items:start}
+.concept-intro .grand-titre{max-width:1000px}
+.concept-intro p{max-width:620px;font-size:19px}
+.trio > div{border-top:0;padding-top:0}
+@media (max-width:860px){.concept-intro .grand-titre{font-size:40px;line-height:1.05}}
+@media (max-width:400px){.concept-intro .grand-titre{font-size:37px}}
+.pagination .vide{min-width:1px}
+.concept-intro .grand-titre{text-wrap:balance}
