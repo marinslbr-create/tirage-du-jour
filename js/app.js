@@ -9,6 +9,9 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // Espace insécable avant ? ! : ;
+  function fr(s) { return esc(s).replace(/ ([?!:;»])/g, "&#160;$1").replace(/« /g, "«&#160;"); }
+
   // Date et heure actuelles à Paris. ?simuler=2027-01-10 ou ?simuler=2027-01-10T06 pour tester.
   function maintenant() {
     var sim = params.get("simuler");
@@ -25,7 +28,7 @@
   function formatDate(iso, opts) {
     opts = opts || {};
     var o = { timeZone: "UTC", day: "numeric", month: "long" };
-    if (opts.jour !== false) o.weekday = "long";
+    if (opts.jour !== false) o.weekday = opts.court ? "short" : "long";
     if (opts.annee !== false) o.year = "numeric";
     var s = new Intl.DateTimeFormat("fr-FR", o).format(versDate(iso));
     s = s.replace(/(^|\s)1 (?=[a-zéû])/, "$11er ");
@@ -33,41 +36,34 @@
   }
   function ecartJours(a, b) { return Math.round((versDate(b) - versDate(a)) / 86400000); }
   function dansCombien(n) { return n === 0 ? "aujourd'hui" : n === 1 ? "demain" : "dans " + n + " jours"; }
+  function ajouterJours(iso, n) { var d = versDate(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 
-  var ROMAIN = ["I", "II", "III", "IIII", "V"];
+  var ROMAIN = ["I", "II", "III", "IIII", "V", "VI"];
+  var NB = { 1: "une carte", 2: "deux cartes", 3: "trois cartes", 4: "quatre cartes", 5: "cinq cartes" };
+
+  /* ---------- Cartes ---------- */
   // Lame en dégradé granuleux : dos de carte, emplacement du tirage ou arcane sans illustration.
   function lame(cls, contenu, label) {
     return '<div class="lame ' + (cls || "") + '"' + (label ? ' role="img" aria-label="' + esc(label) + '"' : ' aria-hidden="true"') + ">" + (contenu || "") + "</div>";
   }
-  function pastille(n) { return '<span class="pastille-num">' + esc(n) + "</span>"; }
+  function pastille(n) { return n ? '<span class="pastille-num">' + esc(n) + "</span>" : ""; }
+  function carte(c) {
+    var alt = c.nom + (c.type === "majeur" && c.num ? ", arcane " + c.num : "");
+    if (c.image) return '<img src="' + esc(c.image) + '" alt="' + esc(alt) + '">';
+    return lame("arcane v2" + (c.num ? "" : " sans-num"), pastille(c.num) + '<span class="nom">' + esc(c.nom) + "</span>", alt);
+  }
+  function miniCarte(c) {
+    if (c.image) return '<img class="mini" src="' + esc(c.image.replace(/\.jpg$/, "-petit.jpg")) + '" alt="' + esc(c.nom) + '" loading="lazy">';
+    return lame("mini v2", pastille(c.num), c.nom);
+  }
 
-  function carte(t) {
-    var alt = t.carte + ", arcane " + t.num;
-    if (t.image) return '<img src="' + esc(t.image) + '" alt="' + esc(alt) + '">';
-    return lame("arcane v2", pastille(t.num) + '<span class="nom">' + esc(t.carte) + "</span>", alt);
+  /* ---------- Données ---------- */
+  function chargerJours() {
+    return fetch("data/jours.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
   }
-  function miniCarte(t) {
-    if (t.image) return '<img class="mini" src="' + esc(t.image.replace(/\.jpg$/, "-petit.jpg")) + '" alt="' + esc(t.carte) + '" loading="lazy">';
-    return lame("mini v2", pastille(t.num), t.carte);
-  }
-
-  function chargerTirages() {
-    return fetch("data/tirages.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
-  }
-  function prochainApres(tirages, date, inclus) {
-    for (var i = 0; i < tirages.length; i++) if (inclus ? tirages[i].date >= date : tirages[i].date > date) return tirages[i];
-    return null;
-  }
-  function dernierAvant(tirages, date) {
-    var r = null;
-    tirages.forEach(function (t) { if (t.date < date) r = t; });
-    return r;
-  }
-  // Prochain email : aujourd'hui s'il y a un tirage et qu'il n'est pas encore l'heure d'envoi, sinon le suivant.
-  function prochainEnvoi(tirages, now) {
-    var h = CFG.heureEnvoi || 7;
-    return prochainApres(tirages, now.date, now.heure < h);
-  }
+  function trouver(jours, date) { for (var i = 0; i < jours.length; i++) if (jours[i].date === date) return jours[i]; return null; }
+  function fortApres(jours, date) { for (var i = 0; i < jours.length; i++) if (jours[i].type === "fort" && jours[i].date > date) return jours[i]; return null; }
+  function fortAvant(jours, date) { var r = null; jours.forEach(function (j) { if (j.type === "fort" && j.date < date) r = j; }); return r; }
 
   /* ---------- Menu mobile ---------- */
   function menu() {
@@ -79,96 +75,121 @@
     });
   }
 
-  function dateCourte(iso) {
-    var s = new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", weekday: "short", day: "numeric", month: "long", year: "numeric" }).format(versDate(iso));
-    s = s.replace(/(^|\s)1 (?=[a-zéû])/, "$11er ");
-    return s.charAt(0).toUpperCase() + s.slice(1);
+  function bandeau(date, droite, droiteCourte) {
+    return '<div class="bandeau apparait a0"><span><span class="long">' + formatDate(date) + '</span><span class="court">' + formatDate(date, { court: true }) + '</span></span><span><span class="long">' + droite + '</span><span class="court">' + (droiteCourte || droite) + "</span></span></div>";
   }
-  function bandeau(date, droite, cls, droiteCourte) {
-    return '<div class="bandeau ' + (cls || "") + '"><span><span class="long">' + formatDate(date) + '</span><span class="court">' + dateCourte(date) + '</span></span><span><span class="long">' + droite + '</span><span class="court">' + (droiteCourte || droite) + "</span></span></div>";
-  }
-  function avecEspace(q) { return esc(q).replace(/ ([?!:;])/g, "&#160;$1"); }
-  var NB = { 3: "trois cartes", 4: "quatre cartes", 5: "cinq cartes" };
 
-  /* ---------- Accueil ---------- */
-  function rendreTirage(t, estAujourdhui) {
-    var positions = t.positions.map(function (p, i) {
-      return '<li class="pos">' + lame(["", "v2", "v3", "v2", ""][i], pastille(ROMAIN[i])) + '<span class="legende">' + esc(p) + "</span></li>";
+  /* ---------- Blocs communs ---------- */
+  function blocTirage(e, surtitre, titre, cls) {
+    var croix = e.zones && e.zones.some(Boolean);
+    var lis = e.positions.map(function (p, i) {
+      var z = croix && e.zones[i] ? ' style="grid-area:' + e.zones[i] + '"' : "";
+      return '<li class="pos"' + z + ">" + lame(["", "v2", "v3", "v2", ""][i % 5], pastille(ROMAIN[i])) + '<span class="legende">' + fr(p) + "</span></li>";
     }).join("");
-    var mots = t.motscles.join(", ").toLowerCase();
-    mots = mots.charAt(0).toUpperCase() + mots.slice(1) + ".";
-    return '<section class="jour">' +
-        bandeau(t.date, esc(t.ciel).replace(", ", " · "), "apparait a0", esc(t.moment.split(",")[0])) +
-        '<div class="jour-grille">' +
-          '<div class="temoin anim-carte"><div class="flip"><div class="face face-dos">' + lame("dos", "", "") + '</div><div class="face face-avant">' + carte(t) + "</div></div></div>" +
-          '<div class="jour-texte">' +
-            '<span class="surtitre apparait a1">Arcane ' + esc(t.num) + "</span>" +
-            '<h1 class="titre-carte apparait a2">' + esc(t.carte) + "</h1>" +
-            '<p class="mots apparait a3">' + esc(mots) + "</p>" +
-            '<p class="message lettrine apparait a4">' + esc(t.message) + "</p>" +
-          "</div>" +
-        "</div>" +
-      "</section>" +
-      '<section class="section-filet apparait a5" aria-labelledby="titre-tirage">' +
-        '<div class="col-gauche"><span class="surtitre">Le tirage · ' + (NB[t.positions.length] || t.positions.length + " cartes") + (t.forme === "croix" ? " en croix" : "") + '</span>' +
-          '<h2 id="titre-tirage">' + esc(t.titre) + "</h2>" + (t.note ? "<p>" + esc(t.note) + "</p>" : "") + "</div>" +
-        '<ol class="positions' + (t.forme === "croix" ? " croix" : "") + '" style="--n:' + t.positions.length + '">' + positions + "</ol>" +
-      "</section>" +
-      '<section class="section-filet apparait a6">' +
-        '<div class="col-gauche"><span class="surtitre">À écrire</span><p style="margin-top:12px;font-size:15px">Prends ton carnet, note la date et la carte, puis écris 10 minutes sans t\'arrêter ni te relire.</p></div>' +
-        '<p class="question">' + avecEspace(t.prompt) + "</p>" +
-      "</section>" +
-      (estAujourdhui ? "" : '<p class="retour apparait a6"><a href="precedents.html">Tous les tirages précédents</a> · <a href="./">Aujourd\'hui</a></p>');
+    var notes = "";
+    if (e.reference) notes += "<p>Tirage de référence : " + fr(e.reference.replace(/\s*:$/, ".")) + "</p>";
+    return '<section class="section-filet apparait ' + (cls || "a5") + '">' +
+      '<div class="col-gauche"><span class="surtitre">' + surtitre + "</span>" + (titre ? "<h2>" + fr(titre) + "</h2>" : "") + notes + "</div>" +
+      '<ol class="positions' + (croix ? " croix" : "") + '" style="--n:' + e.positions.length + '">' + lis + "</ol></section>";
+  }
+  function blocEcrire(prompt, cls, label) {
+    return '<section class="section-filet apparait ' + (cls || "a6") + '">' +
+      '<div class="col-gauche"><span class="surtitre">' + (label || "À écrire") + '</span><p style="margin-top:12px;font-size:15px">Prends ton carnet, note la date et ton tirage, puis écris 10 minutes sans t\'arrêter ni te relire.</p></div>' +
+      '<p class="question">' + fr(prompt) + "</p></section>";
+  }
+  function libelleTirage(e) {
+    if (e.reference) return "Retirage";
+    var n = e.positions.length;
+    var t = "Le tirage · " + (NB[n] || n + " cartes");
+    if (/croix/.test(e.nb || "")) t += " en croix";
+    return t;
   }
 
-  function rendreVide(tirages, now) {
-    var p = prochainApres(tirages, now.date), d = dernierAvant(tirages, now.date);
+  /* ---------- Jour avec temps fort ---------- */
+  function rendreFort(e, aujourdhui) {
+    var c = e.carte;
+    var surtitre = c ? (c.type === "majeur" ? "Arcane " + (c.num || "0") : "Carte témoin · arcane mineur") : "Temps fort";
+    var titre = c ? c.nom : e.moment;
+    var texte = (e.texte || []).map(function (p, i) {
+      return '<p class="message' + (i === 0 ? " lettrine" : " suite") + '">' + fr(p) + "</p>";
+    }).join("");
+    var mots = e.theme ? '<p class="mots apparait a3">' + fr(e.theme.charAt(0).toUpperCase() + e.theme.slice(1)) + ".</p>" : "";
+    var droite = esc(e.moment) + (e.plage && /[–-]/.test(e.plage) ? " · jusqu'au " + esc(e.plage.split(/[–-]/)[1].trim().replace(/ 20\d\d$/, "")) : "");
+    var hero = c
+      ? '<div class="jour-grille">' +
+          '<div class="temoin anim-carte"><div class="flip"><div class="face face-dos">' + lame("dos", "", "") + '</div><div class="face face-avant">' + carte(c) + "</div></div></div>" +
+          '<div class="jour-texte"><span class="surtitre apparait a1">' + surtitre + '</span><h1 class="titre-carte apparait a2">' + fr(titre) + "</h1>" + mots + '<div class="apparait a4">' + texte + "</div></div>" +
+        "</div>"
+      : '<div class="jour-seul"><span class="surtitre apparait a1">' + surtitre + '</span><h1 class="titre-carte moyen apparait a2">' + fr(titre) + "</h1>" + mots + '<div class="apparait a4">' + texte + "</div></div>";
+    var html = '<section class="jour">' + bandeau(e.date, droite, esc(e.moment.split(" en ")[0].replace(/^Retirage : /, "Retirage"))) + hero + "</section>" +
+      blocTirage(e, libelleTirage(e), e.titre || (e.reference ? e.moment.replace(/^Retirage : /, "") : ""), "a5");
+    (e.extras || []).forEach(function (x) {
+      html += blocTirage(x, "Aussi aujourd'hui · " + fr(x.moment), x.titre || "", "a5");
+    });
+    html += blocEcrire(e.prompt, "a6");
+    (e.extras || []).forEach(function (x) { if (x.prompt) html += blocEcrire(x.prompt, "a6", "À écrire · retirage"); });
+    return html + retour(aujourdhui);
+  }
+
+  /* ---------- Jour sans temps fort : pas de carte, mais tirage et journaling ---------- */
+  function rendreQuotidien(e, jours, aujourdhui) {
+    var p = fortApres(jours, e.date), d = fortAvant(jours, e.date);
     var infoP = p
-      ? '<div><dt>Prochain tirage</dt><dd class="grande">' + formatDate(p.date, { annee: false }) + '</dd><dd class="petite">' + esc(p.moment) + " · " + dansCombien(ecartJours(now.date, p.date)) + "</dd></div>"
-      : '<div><dt>Prochain tirage</dt><dd class="grande">Bientôt</dd><dd class="petite">Le calendrier de la nouvelle année arrive.</dd></div>';
-    var infoD = d
-      ? '<div class="avec-mini">' + miniCarte(d) + '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><dt>Dernier tirage</dt><dd class="nom-carte">' + esc(d.carte) + '</dd><dd class="petite" style="font-size:14px">' + formatDate(d.date, { jour: false, annee: false }) + " · " + esc(d.titre) + ' · <a href="./?date=' + d.date + '">Revoir</a></dd></div></div>'
+      ? "<div><dt>Prochain temps fort</dt><dd class=\"grande\">" + formatDate(p.date, { annee: false }) + '</dd><dd class="petite">' + fr(p.moment) + (aujourdhui ? " · " + dansCombien(ecartJours(e.date, p.date)) : "") + "</dd></div>"
       : "";
-    var texte = d
-      ? "Le ciel ne marque pas de moment particulier aujourd'hui. Profite de cette pause pour relire ce que tu as écrit dans ton carnet."
-      : "Le premier tirage arrive bientôt. À chaque moment fort du ciel, une carte de Marseille, un tirage et une question t'attendront ici. Prépare ton jeu et ton carnet.";
-    return '<section class="jour">' + bandeau(now.date, "Jour sans tirage", "apparait a0") +
-      '<div class="vide-grille"><div class="flotte">' + lame("dos v2", "", "Dos de carte") + "</div>" +
-      '<div class="vide-texte apparait a2"><h1>Pas de tirage aujourd\'hui</h1><p>' + texte + "</p>" +
-      '<dl class="infos">' + infoP + infoD + "</dl>" +
-      '<div><a class="bouton grand" href="inscription.html">Recevoir le prochain tirage</a></div></div></div></section>';
+    var infoD = d
+      ? '<div class="avec-mini">' + (d.carte ? miniCarte(d.carte) : "") + '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><dt>Dernier temps fort</dt><dd class="nom-carte">' + fr(d.carte ? d.carte.nom : d.moment) + '</dd><dd class="petite" style="font-size:14px">' + formatDate(d.date, { jour: false, annee: false }) + " · " + fr(d.titre || d.moment) + ' · <a href="./?date=' + d.date + '">Revoir</a></dd></div></div>'
+      : "";
+    var n = e.positions.length;
+    return '<section class="jour">' + bandeau(e.date, "Au quotidien") +
+      '<div class="jour-seul apparait a1"><span class="surtitre">Pas de temps fort aujourd\'hui</span>' +
+      '<h1 class="grand-titre">Un tirage pour la journée</h1>' +
+      (e.periode ? '<p class="periode">' + fr(e.periode) + "</p>" : "") +
+      ((infoP || infoD) ? '<dl class="infos">' + infoP + infoD + "</dl>" : "") + "</div></section>" +
+      blocTirage(e, "Le tirage · " + (NB[n] || n + " cartes"), "", "a3") +
+      blocEcrire(e.prompt, "a4") + retour(aujourdhui);
   }
 
-  function pageAccueil(tirages, now) {
+  function retour(aujourdhui) {
+    return aujourdhui ? "" : '<p class="retour apparait a6"><a href="precedents.html">Temps forts précédents</a> · <a href="./">Aujourd\'hui</a></p>';
+  }
+
+  /* ---------- Hors calendrier ---------- */
+  function rendreHors(jours, now) {
+    var p = null;
+    for (var i = 0; i < jours.length; i++) if (jours[i].date > now.date) { p = jours[i]; break; }
+    return '<section class="jour">' + bandeau(now.date, "Hors calendrier") +
+      '<div class="vide-grille"><div class="flotte">' + lame("dos v2", "", "Dos de carte") + "</div>" +
+      '<div class="vide-texte apparait a2"><h1>Pas de tirage aujourd\'hui</h1><p>' +
+      (p ? "Le calendrier commence le " + formatDate(p.date, { minuscule: true }) + ". Prépare ton jeu et ton carnet." : "Le calendrier de la nouvelle année arrive bientôt.") +
+      '</p><div><a class="bouton grand" href="inscription.html">Recevoir chaque jour</a></div></div></div></section>';
+  }
+
+  function pageAccueil(jours, now) {
     var main = document.querySelector("main");
     var demande = params.get("date");
-    var t = null, aujourdhui = true;
-    if (demande && demande <= now.date) {
-      t = tirages.filter(function (x) { return x.date === demande; })[0] || null;
-      aujourdhui = demande === now.date;
-    }
-    if (!t && (!demande || demande > now.date)) t = tirages.filter(function (x) { return x.date === now.date; })[0] || null;
-    if (t) {
-      main.innerHTML = rendreTirage(t, aujourdhui);
-      document.title = (aujourdhui ? "Aujourd'hui · " : "Tirage du " + formatDate(t.date, { jour: false, minuscule: true }) + " · ") + t.carte;
-    } else {
-      main.innerHTML = rendreVide(tirages, now);
-    }
+    var date = demande && /^\d{4}-\d{2}-\d{2}$/.test(demande) && demande <= now.date ? demande : now.date;
+    var e = trouver(jours, date), aujourdhui = date === now.date;
+    if (!e) main.innerHTML = rendreHors(jours, now);
+    else if (e.type === "fort") main.innerHTML = rendreFort(e, aujourdhui);
+    else main.innerHTML = rendreQuotidien(e, jours, aujourdhui);
+    if (e) document.title = (aujourdhui ? "Aujourd'hui" : formatDate(date, { jour: false })) + " · " + (e.type === "fort" ? (e.carte ? e.carte.nom : e.moment) : "Tirage du jour");
     main.classList.remove("chargement");
   }
 
-  /* ---------- Tirages précédents ---------- */
-  function pagePrecedents(tirages, now) {
+  /* ---------- Temps forts précédents ---------- */
+  function pagePrecedents(jours, now) {
     var el = document.getElementById("archives");
-    var passes = tirages.filter(function (t) { return t.date <= now.date; }).reverse();
+    var passes = jours.filter(function (j) { return j.type === "fort" && j.date <= now.date; }).reverse();
     if (!passes.length) {
-      var p = prochainApres(tirages, now.date);
-      el.outerHTML = '<div class="encart-seul"><span class="surtitre">Premier tirage</span><span class="grande">' + (p ? formatDate(p.date) : "Bientôt") + '</span><span class="petite">' + (p ? esc(p.moment) + " · " + dansCombien(ecartJours(now.date, p.date)) : "") + "</span></div>";
+      var p = fortApres(jours, now.date);
+      el.outerHTML = '<div class="encart-seul"><span class="surtitre">Premier temps fort</span><span class="grande">' + (p ? formatDate(p.date) : "Bientôt") + '</span><span class="petite">' + (p ? fr(p.moment) : "") + "</span></div>";
       return;
     }
-    el.innerHTML = passes.map(function (t, i) {
-      return '<li class="apparait" style="animation-delay:' + (0.1 + i * 0.05).toFixed(2) + 's"><a class="archive" href="./?date=' + t.date + '">' + miniCarte(t) +
-        '<span class="infos-arch"><span class="surtitre">' + formatDate(t.date, { jour: false }) + '</span><span class="nom-carte">' + esc(t.carte) + '</span><span class="sous">' + esc(t.titre) + "</span></span></a></li>";
+    el.innerHTML = passes.map(function (j, i) {
+      var vignette = j.carte ? miniCarte(j.carte) : lame("mini v3", "", "");
+      return '<li class="apparait" style="animation-delay:' + Math.min(0.1 + i * 0.04, 1).toFixed(2) + 's"><a class="archive" href="./?date=' + j.date + '">' + vignette +
+        '<span class="infos-arch"><span class="surtitre">' + formatDate(j.date, { jour: false }) + " · " + esc(j.moment) + '</span><span class="nom-carte">' + fr(j.carte ? j.carte.nom : j.titre || j.moment) + '</span><span class="sous">' + fr(j.titre || "Retirage") + "</span></span></a></li>";
     }).join("");
   }
 
@@ -201,12 +222,14 @@
   }
 
   /* ---------- Confirmation ---------- */
-  function pageConfirmation(tirages, now) {
+  function pageConfirmation(jours, now) {
     var el = document.getElementById("prochain-envoi");
-    var p = prochainEnvoi(tirages, now);
     if (!el) return;
-    if (!p) { el.innerHTML = "Prochain tirage : bientôt."; return; }
-    el.innerHTML = 'Ton premier email arrivera le <strong>' + formatDate(p.date, { annee: false, minuscule: true }) + " à " + (CFG.heureEnvoi || 7) + "h00</strong> · <span>" + esc(p.moment) + "</span>";
+    var h = CFG.heureEnvoi || 7;
+    var date = now.heure < h ? now.date : ajouterJours(now.date, 1);
+    var e = trouver(jours, date);
+    if (!e) { el.innerHTML = "Ton premier email arrivera dès l'ouverture du calendrier."; return; }
+    el.innerHTML = 'Ton premier email arrivera <strong>' + (date === now.date ? "ce matin" : "demain matin") + " à " + h + "h00</strong> · <span>" + (e.type === "fort" ? fr(e.moment) : "Tirage du jour") + "</span>";
   }
 
   /* ---------- Démarrage ---------- */
@@ -217,14 +240,13 @@
   if (page === "inscription") pageInscription();
   if (["accueil", "precedents", "confirmation"].indexOf(page) >= 0) {
     var now = maintenant();
-    chargerTirages().then(function (tirages) {
-      tirages.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-      if (page === "accueil") pageAccueil(tirages, now);
-      if (page === "precedents") pagePrecedents(tirages, now);
-      if (page === "confirmation") pageConfirmation(tirages, now);
+    chargerJours().then(function (jours) {
+      if (page === "accueil") pageAccueil(jours, now);
+      if (page === "precedents") pagePrecedents(jours, now);
+      if (page === "confirmation") pageConfirmation(jours, now);
     }).catch(function () {
       var m = document.querySelector("main");
-      if (m) m.insertAdjacentHTML("afterbegin", '<p class="erreur">Les tirages n\'ont pas pu se charger. Recharge la page.</p>');
+      if (m) m.insertAdjacentHTML("afterbegin", '<p class="erreur">Le tirage n\'a pas pu se charger. Recharge la page.</p>');
     });
   }
 })();
