@@ -13,36 +13,35 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="inscription">
-<div class="fond" aria-hidden="true"><div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div><div class="halo h4"></div></div>
-<div class="etoiles" aria-hidden="true"></div>
-<svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<svg class="grain-page" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header class="entete">
   <div class="entete-in">
     <a class="logo" href="./">Tirage du jour</a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="1" y1="1" x2="17" y2="1"/><line x1="1" y1="7" x2="17" y2="7"/><line x1="1" y1="13" x2="17" y2="13"/></svg></button>
-    <nav class="nav" id="nav"><a href="./">Tirage du jour</a><a href="precedents.html">Tirages précédents</a><a href="concept.html">Le concept</a><a class="bouton" href="inscription.html" aria-current="page">Recevoir les tirages</a></nav>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="1" y1="1" x2="19" y2="1"/><line x1="1" y1="11" x2="19" y2="11"/></svg></button>
+    <nav class="nav" id="nav"><a href="./">Aujourd'hui</a><a href="precedents.html">Tirages précédents</a><a href="concept.html">Le concept</a><a class="bouton" href="inscription.html" aria-current="page">Recevoir les tirages</a></nav>
   </div>
 </header>
 <main>
 
 <section class="inscription">
   <div class="inscription-texte">
+    <span class="surtitre">S'inscrire</span>
     <h1>Reçois chaque tirage</h1>
-    <p>Un email à 7h, le matin de chaque moment fort du ciel : la carte, le tirage et le prompt d'écriture, tout en un. Pas de spam, pas d'email les autres jours.</p>
-    <div class="temoin"><img src="images/cartes/le-chariot.jpg" alt="Le Chariot, arcane VII"></div>
+    <p>Un email à 7h, le matin de chaque moment fort du ciel : la carte, le tirage et le prompt d'écriture, tout en un. Rien les autres jours.</p>
+    <img src="images/cartes/le-chariot.jpg" alt="Le Chariot, arcane VII">
   </div>
-  <form class="formulaire panneau" id="form-inscription" novalidate>
-    <div class="champ">
+  <form class="formulaire" id="form-inscription" novalidate>
+    <div class="groupe">
       <span class="surtitre">Dans chaque email</span>
       <ul class="recap">
-        <li><svg width="16" height="16" viewBox="0 0 100 100" fill="#8D95EF" style="filter:drop-shadow(0 0 4px #8D95EF)"><path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44 Z"/></svg><span>Carte du jour<small>La carte et son message</small></span></li>
-        <li><svg width="16" height="16" viewBox="0 0 100 100" fill="#8D95EF" style="filter:drop-shadow(0 0 4px #8D95EF)"><path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44 Z"/></svg><span>Tirage du jour<small>Les positions à poser avec ton jeu</small></span></li>
-        <li><svg width="16" height="16" viewBox="0 0 100 100" fill="#8D95EF" style="filter:drop-shadow(0 0 4px #8D95EF)"><path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44 Z"/></svg><span>Journaling du jour<small>Le prompt d'écriture</small></span></li>
+        <li><strong>Carte du jour</strong><small>La carte et son message</small></li>
+        <li><strong>Tirage du jour</strong><small>Les positions à poser avec ton jeu</small></li>
+        <li><strong>Journaling du jour</strong><small>Le prompt d'écriture</small></li>
       </ul>
     </div>
     <div class="champ">
       <label class="surtitre" for="email">Adresse email</label>
-      <input type="email" id="email" name="EMAIL" autocomplete="email" placeholder="toi@exemple.fr" required>
+      <input type="email" id="email" name="EMAIL" autocomplete="email" placeholder="prenom@exemple.fr" required>
     </div>
     <div class="piege" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></div>
     <label class="accord"><input type="checkbox" name="accord"><span>J'accepte de recevoir un email à chaque tirage. Désinscription possible à tout moment, en un clic.</span></label>
