@@ -281,3 +281,11 @@ main{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;paddi
   .periode{font-size:16px}
   .message.suite{font-size:15px}
 }
+
+.col-gauche p.contexte{margin-top:14px;font-size:16px;color:var(--texte-calme)}
+.prochain{padding-top:24px}
+.prochain > div{display:flex;flex-direction:column;gap:6px}
+.prochain .grande{font-family:var(--f-carte);font-size:28px;line-height:1.15;color:var(--lune)}
+.prochain .petite{font-size:15px;color:var(--texte-calme)}
+.prochain + .prochain{margin-bottom:-48px}
+@media (max-width:860px){.prochain + .prochain{margin-bottom:-24px}.prochain{gap:8px}}
