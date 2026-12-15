@@ -1,0 +1,520 @@
+[
+ {
+  "date": "2027-01-10",
+  "moment": "Mars rétrograde",
+  "ciel": "Mars rétrograde, jusqu'au 1er avril",
+  "num": "VII",
+  "carte": "Le Chariot",
+  "slug": "le-chariot",
+  "motscles": [
+   "Énergie",
+   "Effort",
+   "Désir"
+  ],
+  "message": "Mars recule de 10° Vierge jusqu'en Lion, qu'il rejoint le 21 février, et repart le 1er avril. Près de trois mois pour revoir où va ton énergie, ce que tu forces et ce que tu désires vraiment.",
+  "titre": "Ralentir pour avancer",
+  "forme": "ligne",
+  "positions": [
+   "Ce que je pousse trop fort",
+   "Ce qui me demande de ralentir",
+   "Ce qui renaît quand je relâche"
+  ],
+  "note": "Refais ce tirage le 1er avril, quand Mars repart, et compare.",
+  "prompt": "Où est-ce que je confonds l'effort et l'avancée ?",
+  "image": "images/cartes/le-chariot.jpg"
+ },
+ {
+  "date": "2027-01-22",
+  "moment": "Pleine Lune en Lion",
+  "ciel": "Pleine Lune à 2° Lion",
+  "num": "XI",
+  "carte": "La Force",
+  "slug": "la-force",
+  "motscles": [
+   "Courage",
+   "Douceur",
+   "Instinct"
+  ],
+  "message": "La première Pleine Lune de l'année éclaire le Lion, signe du cœur et de la fierté. La Force ne dompte pas le lion, elle l'apprivoise : ce soir, regarde ce qui rugit en toi et ce qui a besoin d'être tenu avec tendresse plutôt que contenu.",
+  "titre": "Le lion et la main",
+  "forme": "ligne",
+  "positions": [
+   "Ce qui rugit en moi",
+   "Ce qui a besoin de douceur",
+   "La force que je possède déjà"
+  ],
+  "prompt": "Quand ai-je été forte sans avoir besoin d'être dure ?",
+  "image": null
+ },
+ {
+  "date": "2027-02-06",
+  "moment": "Nouvelle Lune en Verseau, éclipse de Soleil",
+  "ciel": "Éclipse annulaire de Soleil, Nouvelle Lune à 17° Verseau",
+  "num": "XVII",
+  "carte": "L'Étoile",
+  "slug": "l-etoile",
+  "motscles": [
+   "Espoir",
+   "Confiance",
+   "Renouveau"
+  ],
+  "message": "La Lune passe devant le Soleil et laisse un anneau de lumière : une éclipse annulaire en Verseau. Les éclipses ouvrent des portes plus grandes que les Nouvelles Lunes ordinaires. L'Étoile verse son eau sans compter : c'est le moment de formuler un souhait pour les six mois à venir.",
+  "titre": "Le vœu de l'anneau",
+  "forme": "ligne",
+  "positions": [
+   "Ce que je laisse s'écouler",
+   "Ce que je souhaite faire grandir",
+   "Ce qui me guide comme une étoile"
+  ],
+  "note": "Écris ton vœu au présent, comme s'il était déjà là, et garde la page jusqu'en août.",
+  "prompt": "Si je me faisais pleinement confiance, quel vœu oserais-je écrire ?",
+  "image": null
+ },
+ {
+  "date": "2027-02-09",
+  "moment": "Mercure rétrograde",
+  "ciel": "Mercure rétrograde, jusqu'au 3 mars",
+  "num": "I",
+  "carte": "Le Bateleur",
+  "slug": "le-bateleur",
+  "motscles": [
+   "Parole",
+   "Habileté",
+   "Commencement"
+  ],
+  "message": "Mercure s'arrête à 5° Poissons puis recule jusqu'à 20° Verseau, où il repart le 3 mars. Trois semaines pour relire, réécrire et reprendre contact. Le Bateleur a tous ses outils sur la table : inutile d'en chercher de nouveaux, apprends à mieux te servir de ceux que tu as.",
+  "titre": "Les outils sur la table",
+  "forme": "ligne",
+  "positions": [
+   "Le message que je n'ai pas su dire",
+   "L'outil que j'oublie d'utiliser",
+   "Ce que je peux reprendre autrement"
+  ],
+  "prompt": "Quelle conversation ai-je besoin de reprendre depuis le début ?",
+  "image": null
+ },
+ {
+  "date": "2027-02-21",
+  "moment": "Pleine Lune en Vierge",
+  "ciel": "Pleine Lune à 2° Vierge, éclipse de Lune par la pénombre",
+  "num": "VIIII",
+  "carte": "L'Hermite",
+  "slug": "l-hermite",
+  "motscles": [
+   "Solitude",
+   "Sagesse",
+   "Lanterne"
+  ],
+  "message": "La Lune se voile légèrement en traversant la pénombre de la Terre. En Vierge, cette Pleine Lune invite au tri, au soin des détails, au retrait. L'Hermite lève sa lanterne juste assez haut pour voir le prochain pas, pas tout le chemin.",
+  "titre": "La lanterne",
+  "forme": "ligne",
+  "positions": [
+   "Ce que je dois regarder de près",
+   "Ce dont je me retire",
+   "Le prochain pas éclairé"
+  ],
+  "prompt": "De quoi ai-je besoin de m'éloigner un moment pour mieux l'entendre ?",
+  "image": null
+ },
+ {
+  "date": "2027-03-08",
+  "moment": "Nouvelle Lune en Poissons",
+  "ciel": "Nouvelle Lune à 17° Poissons",
+  "num": "II",
+  "carte": "La Papesse",
+  "slug": "la-papesse",
+  "motscles": [
+   "Intuition",
+   "Secret",
+   "Patience"
+  ],
+  "message": "Dernière Nouvelle Lune du cycle zodiacal, dans les eaux des Poissons. La Papesse garde un livre fermé sur ses genoux : tout ce que tu sais n'a pas besoin d'être dit ni prouvé. Écoute ce qui monte en silence avant le grand départ du printemps.",
+  "titre": "Le livre fermé",
+  "forme": "ligne",
+  "positions": [
+   "Ce que je sais sans pouvoir l'expliquer",
+   "Ce que je garde pour moi",
+   "Ce qui mûrit en silence"
+  ],
+  "prompt": "Qu'est-ce que mon intuition me répète depuis des semaines ?",
+  "image": null
+ },
+ {
+  "date": "2027-03-20",
+  "moment": "Équinoxe de printemps",
+  "ciel": "Équinoxe de printemps, le Soleil entre en Bélier",
+  "num": "0",
+  "carte": "Le Mat",
+  "slug": "le-mat",
+  "motscles": [
+   "Élan",
+   "Liberté",
+   "Saut"
+  ],
+  "message": "Le jour et la nuit sont égaux, puis la lumière l'emporte. Le Soleil entre en Bélier et l'année astrologique recommence. Le Mat marche sans carte, son baluchon sur l'épaule : il ne sait pas où il va, mais il y va. Une page blanche s'ouvre.",
+  "titre": "Le premier pas",
+  "forme": "croix",
+  "positions": [
+   "Ce que je laisse derrière moi",
+   "Ce que j'emporte dans mon baluchon",
+   "Ce qui m'appelle",
+   "Ce qui me retient",
+   "Mon premier pas"
+  ],
+  "note": "La croix se lit ainsi : I à gauche, II au centre, III à droite, IIII en haut, V en bas.",
+  "prompt": "Si je n'avais pas peur d'avoir l'air folle, qu'est-ce que je commencerais ce printemps ?",
+  "image": null
+ },
+ {
+  "date": "2027-03-22",
+  "moment": "Pleine Lune en Balance",
+  "ciel": "Pleine Lune à 1° Balance",
+  "num": "VIII",
+  "carte": "La Justice",
+  "slug": "la-justice",
+  "motscles": [
+   "Équilibre",
+   "Clarté",
+   "Choix"
+  ],
+  "message": "Juste après l'équinoxe, la Pleine Lune se lève en Balance, face au Soleil en Bélier : moi et l'autre, l'élan et l'accord. La Justice tient l'épée et la balance. Elle ne juge pas pour punir, elle tranche pour remettre chaque chose à sa place.",
+  "titre": "Les deux plateaux",
+  "forme": "ligne",
+  "positions": [
+   "Ce que je donne",
+   "Ce que je reçois",
+   "Ce qu'il faut trancher"
+  ],
+  "prompt": "Dans quelle relation ai-je besoin de rétablir l'équilibre ?",
+  "image": null
+ },
+ {
+  "date": "2027-04-01",
+  "moment": "Mars direct",
+  "ciel": "Mars reprend sa marche directe à 20° Lion",
+  "num": "XVI",
+  "carte": "La Maison Dieu",
+  "slug": "la-maison-dieu",
+  "motscles": [
+   "Libération",
+   "Éclat",
+   "Vérité"
+  ],
+  "message": "Après près de trois mois de recul, Mars repart à 20° Lion. L'énergie retenue se libère d'un coup. La Maison Dieu montre une tour qui s'ouvre sous la foudre : ce qui tombe n'était plus habitable, et la lumière entre enfin.",
+  "titre": "La tour ouverte",
+  "forme": "ligne",
+  "positions": [
+   "Ce qui s'effondre",
+   "Ce que ça libère",
+   "Ce que je reconstruis"
+  ],
+  "note": "Ressors le tirage du 10 janvier et compare les deux.",
+  "prompt": "Qu'est-ce que je suis prête à laisser tomber pour respirer ?",
+  "image": null
+ },
+ {
+  "date": "2027-04-07",
+  "moment": "Nouvelle Lune en Bélier",
+  "ciel": "Nouvelle Lune à 16° Bélier",
+  "num": "IIII",
+  "carte": "L'Empereur",
+  "slug": "l-empereur",
+  "motscles": [
+   "Structure",
+   "Autorité",
+   "Fondation"
+  ],
+  "message": "La Nouvelle Lune en Bélier, avec Saturne dans le même signe, demande des intentions solides. L'Empereur est assis, stable, son bouclier posé près de lui. Un projet tient debout quand il a des fondations : choisis une chose et construis-la.",
+  "titre": "Les fondations",
+  "forme": "ligne",
+  "positions": [
+   "Ce que je veux bâtir",
+   "La base sur laquelle je m'appuie",
+   "La règle que je me donne"
+  ],
+  "prompt": "Quel cadre m'aiderait à tenir ma promesse envers moi-même ?",
+  "image": null
+ },
+ {
+  "date": "2027-04-13",
+  "moment": "Jupiter direct",
+  "ciel": "Jupiter reprend sa marche directe à 16° Lion",
+  "num": "X",
+  "carte": "La Roue de Fortune",
+  "slug": "la-roue-de-fortune",
+  "motscles": [
+   "Cycle",
+   "Chance",
+   "Mouvement"
+  ],
+  "message": "Jupiter, planète de l'expansion, avançait à reculons dans le Lion depuis le 13 décembre. Il repart à 16° Lion, et ce qui stagnait se remet à tourner. La Roue de Fortune rappelle que rien ne reste en haut ni en bas : tout tourne.",
+  "titre": "La roue qui tourne",
+  "forme": "ligne",
+  "positions": [
+   "Ce qui monte",
+   "Ce qui descend",
+   "Ce que je peux faire tourner"
+  ],
+  "prompt": "Quelle chance est-ce que je ne vois pas parce que j'attends autre chose ?",
+  "image": null
+ },
+ {
+  "date": "2027-05-06",
+  "moment": "Nouvelle Lune en Taureau",
+  "ciel": "Nouvelle Lune à 15° Taureau",
+  "num": "III",
+  "carte": "L'Impératrice",
+  "slug": "l-imperatrice",
+  "motscles": [
+   "Abondance",
+   "Création",
+   "Sensualité"
+  ],
+  "message": "Une Nouvelle Lune en Taureau, au cœur du printemps : la terre est chaude et tout pousse. L'Impératrice crée sans se presser, par plaisir. Plante une graine concrète, quelque chose que tu pourras toucher, goûter ou voir fleurir.",
+  "titre": "Le jardin",
+  "forme": "ligne",
+  "positions": [
+   "La graine que je plante",
+   "Ce qui la nourrit",
+   "Ce qu'elle donnera"
+  ],
+  "prompt": "Qu'est-ce qui me procure du plaisir simplement, sans que j'aie à le mériter ?",
+  "image": null
+ },
+ {
+  "date": "2027-05-20",
+  "moment": "Pleine Lune en Scorpion",
+  "ciel": "Pleine Lune à 29° Scorpion",
+  "num": "XIII",
+  "carte": "L'Arcane sans nom",
+  "slug": "l-arcane-sans-nom",
+  "motscles": [
+   "Transformation",
+   "Fin",
+   "Mue"
+  ],
+  "message": "La Pleine Lune brille au tout dernier degré du Scorpion, signe des profondeurs et des renaissances. L'Arcane sans nom fauche le champ pour que de nouvelles pousses apparaissent. Ce qui se termine maintenant fait de la place.",
+  "titre": "Le champ fauché",
+  "forme": "ligne",
+  "positions": [
+   "Ce qui arrive à sa fin",
+   "Ce que je refuse de lâcher",
+   "Ce qui repousse déjà"
+  ],
+  "prompt": "Qu'est-ce qui est déjà mort en moi et que je continue de nourrir ?",
+  "image": null
+ },
+ {
+  "date": "2027-06-10",
+  "moment": "Mercure rétrograde",
+  "ciel": "Mercure rétrograde, jusqu'au 4 juillet",
+  "num": "XII",
+  "carte": "Le Pendu",
+  "slug": "le-pendu",
+  "motscles": [
+   "Pause",
+   "Regard neuf",
+   "Lâcher-prise"
+  ],
+  "message": "Mercure s'arrête à 6° Cancer puis recule jusqu'à 27° Gémeaux, où il repart le 4 juillet. Les pensées tournent autour de la maison, de la famille, des souvenirs. Le Pendu, suspendu la tête en bas, voit le monde à l'envers : et si ce blocage était une invitation à regarder autrement ?",
+  "titre": "Le monde à l'envers",
+  "forme": "ligne",
+  "positions": [
+   "Ce qui me bloque",
+   "Ce que je vois si je change de point de vue",
+   "Ce que j'apprends à attendre"
+  ],
+  "prompt": "Que se passerait-il si j'arrêtais de chercher la solution pendant quelques jours ?",
+  "image": null
+ },
+ {
+  "date": "2027-06-21",
+  "moment": "Solstice d'été",
+  "ciel": "Solstice d'été, le Soleil entre en Cancer",
+  "num": "XVIIII",
+  "carte": "Le Soleil",
+  "slug": "le-soleil",
+  "motscles": [
+   "Joie",
+   "Rayonnement",
+   "Lien"
+  ],
+  "message": "Le jour le plus long de l'année. Le Soleil est à son sommet avant de redescendre lentement. Sous Le Soleil, deux enfants se tiennent près d'un muret, en confiance. Célèbre ce qui a poussé depuis le printemps, et les personnes avec qui tu le partages.",
+  "titre": "Le plein été",
+  "forme": "ligne",
+  "positions": [
+   "Ce qui a fleuri depuis le printemps",
+   "Ce qui me rend joyeuse",
+   "Avec qui je veux partager cette lumière"
+  ],
+  "prompt": "De quoi suis-je fière aujourd'hui, même si c'est petit ?",
+  "image": null
+ },
+ {
+  "date": "2027-07-18",
+  "moment": "Pleine Lune en Capricorne",
+  "ciel": "Pleine Lune à 25° Capricorne, éclipse de Lune par la pénombre",
+  "num": "XV",
+  "carte": "Le Diable",
+  "slug": "le-diable",
+  "motscles": [
+   "Attachement",
+   "Désir",
+   "Pouvoir"
+  ],
+  "message": "La Lune effleure l'ombre de la Terre en Capricorne, signe de l'ambition et du contrôle. Le Diable tient deux petits personnages en laisse, mais leurs cordes sont lâches : ils pourraient partir. Regarde ce qui te tient, et ce que tu tiens.",
+  "titre": "Les cordes lâches",
+  "forme": "ligne",
+  "positions": [
+   "Ce qui me tient",
+   "Ce que j'en retire",
+   "Comment je peux m'en défaire"
+  ],
+  "prompt": "À quoi est-ce que je dis oui alors que je voudrais dire non ?",
+  "image": null
+ },
+ {
+  "date": "2027-08-02",
+  "moment": "Nouvelle Lune en Lion, éclipse totale de Soleil",
+  "ciel": "Éclipse totale de Soleil, Nouvelle Lune à 9° Lion",
+  "num": "XX",
+  "carte": "Le Jugement",
+  "slug": "le-jugement",
+  "motscles": [
+   "Appel",
+   "Réveil",
+   "Renaissance"
+  ],
+  "message": "La grande éclipse de l'année : le Soleil disparaît entièrement derrière la Lune au-dessus du sud de l'Espagne et de l'Afrique du Nord, partiellement visible depuis la France. Le Jugement sonne la trompette, et ceux qui dormaient se lèvent. Quelque chose t'appelle : réponds.",
+  "titre": "L'appel",
+  "forme": "croix",
+  "positions": [
+   "Ce qui dormait en moi",
+   "Ce qui m'appelle",
+   "Ce que j'entends enfin",
+   "Ce que je laisse dans le noir",
+   "Ma réponse"
+  ],
+  "note": "La croix se lit ainsi : I à gauche, II au centre, III à droite, IIII en haut, V en bas. Relis aussi ton vœu du 6 février.",
+  "prompt": "Quelle part de moi demande à revenir à la vie ?",
+  "image": null
+ },
+ {
+  "date": "2027-08-17",
+  "moment": "Pleine Lune en Verseau",
+  "ciel": "Pleine Lune à 24° Verseau, éclipse de Lune par la pénombre",
+  "num": "VI",
+  "carte": "L'Amoureux",
+  "slug": "l-amoureux",
+  "motscles": [
+   "Choix",
+   "Cœur",
+   "Liens"
+  ],
+  "message": "Deux semaines après la grande éclipse, la Pleine Lune en Verseau se voile à son tour. Le Verseau parle d'amitié, de communauté, de liberté dans les liens. L'Amoureux se tient entre deux chemins : choisir, c'est aussi renoncer, et c'est le cœur qui tranche.",
+  "titre": "Le carrefour",
+  "forme": "ligne",
+  "positions": [
+   "Le premier chemin",
+   "Le second chemin",
+   "Ce que mon cœur choisit"
+  ],
+  "prompt": "Quel choix suis-je en train de repousser, et qu'est-ce qu'il me coûte de ne pas choisir ?",
+  "image": null
+ },
+ {
+  "date": "2027-09-23",
+  "moment": "Équinoxe d'automne",
+  "ciel": "Équinoxe d'automne, le Soleil entre en Balance",
+  "num": "XIIII",
+  "carte": "Tempérance",
+  "slug": "temperance",
+  "motscles": [
+   "Mesure",
+   "Harmonie",
+   "Guérison"
+  ],
+  "message": "De nouveau, le jour et la nuit sont égaux, et cette fois l'ombre va gagner. Le Soleil entre en Balance. Tempérance verse l'eau d'un vase à l'autre sans en perdre une goutte : c'est le moment de doser, d'ajuster, de trouver le juste milieu avant l'hiver.",
+  "titre": "Les deux vases",
+  "forme": "ligne",
+  "positions": [
+   "Ce que j'ai en trop",
+   "Ce qui me manque",
+   "Le juste mélange"
+  ],
+  "prompt": "Où dans ma vie ai-je besoin de moins, et où ai-je besoin de plus ?",
+  "image": null
+ },
+ {
+  "date": "2027-10-07",
+  "moment": "Mercure rétrograde",
+  "ciel": "Mercure rétrograde, jusqu'au 28 octobre",
+  "num": "XVIII",
+  "carte": "La Lune",
+  "slug": "la-lune",
+  "motscles": [
+   "Rêve",
+   "Mystère",
+   "Émotions"
+  ],
+  "message": "Mercure s'arrête à 4° Scorpion puis recule jusqu'à 19° Balance, où il repart le 28 octobre. Les non-dits remontent et les pensées prennent des chemins détournés. Sous La Lune, les chiens hurlent et l'écrevisse sort de l'eau : ce qui était caché vient à la surface.",
+  "titre": "Ce qui remonte",
+  "forme": "ligne",
+  "positions": [
+   "Ce qui remonte à la surface",
+   "Ce que j'imagine",
+   "Ce qui est vrai"
+  ],
+  "prompt": "Quelle peur ai-je prise pour une certitude ?",
+  "image": null
+ },
+ {
+  "date": "2027-11-14",
+  "moment": "Pleine Lune en Taureau",
+  "ciel": "Pleine Lune à 21° Taureau",
+  "num": "V",
+  "carte": "Le Pape",
+  "slug": "le-pape",
+  "motscles": [
+   "Transmission",
+   "Valeurs",
+   "Guidance"
+  ],
+  "message": "La Pleine Lune en Taureau, face au Soleil en Scorpion, oppose ce que l'on garde et ce que l'on transforme. Le Pape enseigne à deux disciples : il transmet ce qui a de la valeur. Ce soir, demande-toi ce qu'on t'a appris qui tient toujours, et ce que tu veux transmettre à ton tour.",
+  "titre": "L'héritage",
+  "forme": "ligne",
+  "positions": [
+   "Ce qu'on m'a transmis",
+   "Ce que je garde",
+   "Ce que je veux transmettre"
+  ],
+  "prompt": "Quelle leçon ai-je mis des années à comprendre, et à qui aurais-je aimé l'entendre dire plus tôt ?",
+  "image": null
+ },
+ {
+  "date": "2027-12-22",
+  "moment": "Solstice d'hiver",
+  "ciel": "Solstice d'hiver, le Soleil entre en Capricorne",
+  "num": "XXI",
+  "carte": "Le Monde",
+  "slug": "le-monde",
+  "motscles": [
+   "Accomplissement",
+   "Totalité",
+   "Cycle"
+  ],
+  "message": "La nuit la plus longue de l'année, puis la lumière revient. C'est le dernier tirage de l'année et Le Monde ferme la boucle : une figure danse au centre d'une couronne, entourée des quatre éléments. Tout ce que tu as traversé cette année fait partie de toi.",
+  "titre": "La couronne",
+  "forme": "croix",
+  "positions": [
+   "Ce que j'ai accompli cette année",
+   "Ce que j'ai appris",
+   "Ce que je laisse à 2027",
+   "Ce qui m'a portée",
+   "Ce que j'emporte en 2028"
+  ],
+  "note": "La croix se lit ainsi : I à gauche, II au centre, III à droite, IIII en haut, V en bas. Relis ton carnet depuis janvier avant de tirer.",
+  "prompt": "Si je racontais mon année en trois phrases, lesquelles choisirais-je ?",
+  "image": null
+ }
+]
