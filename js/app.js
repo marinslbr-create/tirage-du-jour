@@ -133,21 +133,12 @@
 
   /* ---------- Jour sans temps fort : pas de carte, mais tirage et journaling ---------- */
   function rendreQuotidien(e, jours, aujourdhui) {
-    var p = fortApres(jours, e.date), d = fortAvant(jours, e.date);
-    var infoP = p
-      ? "<div><dt>Prochain temps fort</dt><dd class=\"grande\">" + formatDate(p.date, { annee: false }) + '</dd><dd class="petite">' + fr(p.moment) + (aujourdhui ? " · " + dansCombien(ecartJours(e.date, p.date)) : "") + "</dd></div>"
-      : "";
-    var infoD = d
-      ? '<div class="avec-mini">' + (d.carte ? miniCarte(d.carte) : "") + '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><dt>Dernier temps fort</dt><dd class="nom-carte">' + fr(d.carte ? d.carte.nom : d.moment) + '</dd><dd class="petite" style="font-size:14px">' + formatDate(d.date, { jour: false, annee: false }) + " · " + fr(d.titre || d.moment) + ' · <a href="./?date=' + d.date + '">Revoir</a></dd></div></div>'
-      : "";
     var n = e.positions.length;
+    var tirage = blocTirage(e, "Le tirage · " + (NB[n] || n + " cartes"), "", "a2");
+    if (e.periode) tirage = tirage.replace('</span></div><ol', '</span><p class="contexte">' + fr(e.periode) + "</p></div><ol");
     return '<section class="jour">' + bandeau(e.date, "Au quotidien") +
-      '<div class="jour-seul apparait a1"><span class="surtitre">Pas de temps fort aujourd\'hui</span>' +
-      '<h1 class="grand-titre">Un tirage pour la journée</h1>' +
-      (e.periode ? '<p class="periode">' + fr(e.periode) + "</p>" : "") +
-      ((infoP || infoD) ? '<dl class="infos">' + infoP + infoD + "</dl>" : "") + "</div></section>" +
-      blocTirage(e, "Le tirage · " + (NB[n] || n + " cartes"), "", "a3") +
-      blocEcrire(e.prompt, "a4") + retour(aujourdhui);
+      '<h1 class="grand-titre apparait a1">Le ciel est calme aujourd\'hui</h1></section>' +
+      tirage + blocEcrire(e.prompt, "a3") + retour(aujourdhui);
   }
 
   function retour(aujourdhui) {
@@ -181,6 +172,10 @@
   function pagePrecedents(jours, now) {
     var el = document.getElementById("archives");
     var passes = jours.filter(function (j) { return j.type === "fort" && j.date <= now.date; }).reverse();
+    var prochain = fortApres(jours, now.date);
+    if (prochain && passes.length) {
+      el.insertAdjacentHTML("beforebegin", '<section class="section-filet prochain"><span class="surtitre">Prochain temps fort</span><div><span class="grande">' + formatDate(prochain.date, { annee: false }) + '</span><span class="petite">' + fr(prochain.moment) + " · " + dansCombien(ecartJours(now.date, prochain.date)) + '</span></div></section><section class="section-filet prochain"><span class="surtitre">Déjà passés</span><span></span></section>');
+    }
     if (!passes.length) {
       var p = fortApres(jours, now.date);
       el.outerHTML = '<div class="encart-seul"><span class="surtitre">Premier temps fort</span><span class="grande">' + (p ? formatDate(p.date) : "Bientôt") + '</span><span class="petite">' + (p ? fr(p.moment) : "") + "</span></div>";
