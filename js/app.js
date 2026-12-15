@@ -94,7 +94,7 @@
   }
   function blocEcrire(prompt, cls, label) {
     return '<section class="section-filet apparait ' + (cls || "a6") + '">' +
-      '<div class="col-gauche"><span class="surtitre">' + (label || "À écrire") + '</span><p style="margin-top:12px;font-size:15px">Prends ton carnet, note la date et ton tirage, puis écris 10 minutes sans t\'arrêter ni te relire.</p></div>' +
+      '<div class="col-gauche"><span class="surtitre">' + (label || "À écrire") + '</span><p style="margin-top:12px;font-size:15px">Prends ton carnet et écris, idéalement sans t\'arrêter ni te relire.</p></div>' +
       '<p class="question">' + fr(prompt) + "</p></section>";
   }
   function libelleTirage(e) {
