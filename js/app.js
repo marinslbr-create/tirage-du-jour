@@ -210,9 +210,9 @@
       }).join("");
       if (pages <= 1) { nav.hidden = true; return; }
       nav.innerHTML =
-        '<button type="button" data-p="' + (page - 1) + '"' + (page === 1 ? " disabled" : "") + '>← Plus récents</button>' +
+        (page > 1 ? '<button type="button" data-p="' + (page - 1) + '">← Plus récents</button>' : '<span class="vide"></span>') +
         '<span class="pages">' + page + " / " + pages + "</span>" +
-        '<button type="button" data-p="' + (page + 1) + '"' + (page === pages ? " disabled" : "") + ">Plus anciens →</button>";
+        (page < pages ? '<button type="button" data-p="' + (page + 1) + '">Plus anciens →</button>' : '<span class="vide"></span>');
       if (focus) el.closest("main").querySelector(".prochain + .prochain, #archives").scrollIntoView({ behavior: "smooth", block: "start" });
     }
     nav.addEventListener("click", function (ev) {
