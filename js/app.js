@@ -111,22 +111,22 @@
     }).join("");
     var note = t.note ? '<div class="tirage-note">' + etincelle(14, "#8D95EF") + "<span>" + esc(t.note) + "</span></div>" : "";
     return '<section class="jour">' +
-      '<div class="temoin">' + carte(t) + etincelle(24, "#FFF0FF", "etincelle") + "</div>" +
+      '<div class="temoin anim-carte"><div class="flip"><div class="face face-dos" aria-hidden="true">' + DOS + '</div><div class="face face-avant">' + carte(t) + '</div></div>' + etincelle(24, "#FFF0FF", "etincelle") + "</div>" +
       '<div class="jour-texte">' +
-        '<div class="jour-date"><span class="surtitre">' + formatDate(t.date) + '</span><span class="ciel">' + esc(t.ciel) + "</span></div>" +
-        '<h1 class="titre-carte">' + esc(t.carte) + "</h1>" +
-        '<div class="pastilles">' + t.motscles.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>" +
-        '<div class="message panneau"><span class="surtitre">Le message</span><p>' + esc(t.message) + "</p></div>" +
+        '<div class="jour-date apparait a1"><span class="surtitre">' + formatDate(t.date) + '</span><span class="ciel">' + esc(t.ciel) + "</span></div>" +
+        '<h1 class="titre-carte apparait a2">' + esc(t.carte) + "</h1>" +
+        '<div class="pastilles apparait a3">' + t.motscles.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>" +
+        '<div class="message panneau apparait a4"><span class="surtitre">Le message</span><p>' + esc(t.message) + "</p></div>" +
       "</div></section>" +
-      '<section class="tirage panneau" aria-labelledby="titre-tirage">' +
+      '<section class="tirage panneau apparait a5" aria-labelledby="titre-tirage">' +
         '<div class="tirage-entete"><span class="surtitre">' + (estAujourdhui ? "Tirage du jour" : "Le tirage") + '</span><h2 id="titre-tirage">' + esc(t.titre) + "</h2></div>" +
         '<div class="positions' + (t.forme === "croix" ? " croix" : "") + '" style="--n:' + t.positions.length + '">' + positions + "</div>" + note +
       "</section>" +
-      '<section class="prompt panneau"><span class="surtitre">Prompt d\'écriture</span>' +
+      '<section class="prompt panneau apparait a6"><span class="surtitre">Prompt d\'écriture</span>' +
         '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#8D95EF" stroke-width="1.6" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(141,149,239,.6))"><path d="M8 6h20a4 4 0 0 1 4 4v24H12a4 4 0 0 1-4-4z"/><line x1="14" y1="14" x2="26" y2="14"/><line x1="14" y1="20" x2="26" y2="20"/><line x1="14" y1="26" x2="22" y2="26"/></svg>' +
         '<p class="question">' + esc(t.prompt).replace(/ \?$/, "&#160;?") + "</p>" +
         '<p class="consigne">Prends ton carnet, note la date et la carte, puis écris 10 minutes sans t\'arrêter ni te relire.</p></section>' +
-      (estAujourdhui ? "" : '<p class="retour"><a href="precedents.html">Tous les tirages précédents</a> · <a href="./">Le tirage du jour</a></p>');
+      (estAujourdhui ? "" : '<p class="retour apparait a6"><a href="precedents.html">Tous les tirages précédents</a> · <a href="./">Le tirage du jour</a></p>');
   }
 
   var DOS = '<svg role="img" aria-label="Dos de carte" viewBox="0 0 200 343"><defs><radialGradient id="bgd" cx="50%" cy="45%" r="70%"><stop offset="0%" stop-color="#3A5874"/><stop offset="55%" stop-color="#1A2A3E"/><stop offset="100%" stop-color="#032221"/></radialGradient><filter id="gld" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><rect x="1" y="1" width="198" height="341" rx="14" fill="url(#bgd)" stroke="#FFF0FF" stroke-width="1.5"/><rect x="11" y="11" width="178" height="321" rx="9" fill="none" stroke="#8D95EF" stroke-opacity="0.6"/><rect x="17" y="17" width="166" height="309" rx="6" fill="none" stroke="#8D95EF" stroke-opacity="0.3" stroke-dasharray="2 5"/><circle cx="100" cy="171" r="46" fill="none" stroke="#8D95EF" stroke-opacity="0.55"/><circle cx="100" cy="171" r="30" fill="#8D95EF" opacity="0.35" filter="url(#gld)"/><path d="M100 129 C78 140 72 166 84 186 C94 202 118 206 132 194 C114 198 96 186 92 168 C88 152 92 138 100 129 Z" fill="#FFF0FF" opacity="0.9"/><g transform="translate(112,140) scale(0.2)" fill="#FFF0FF">' + ETINCELLE + '</g><g transform="translate(91,40) scale(0.18)" fill="#8D95EF">' + ETINCELLE + '</g><g transform="translate(91,285) scale(0.18)" fill="#8D95EF">' + ETINCELLE + '</g><circle cx="45" cy="90" r="1.5" fill="#FFF0FF"/><circle cx="155" cy="80" r="1.2" fill="#FFF0FF"/><circle cx="150" cy="250" r="1.5" fill="#8D95EF"/><circle cx="50" cy="260" r="1.2" fill="#FFF0FF"/><circle cx="160" cy="170" r="1" fill="#FFF0FF"/><circle cx="40" cy="175" r="1" fill="#8D95EF"/></svg>';
@@ -142,8 +142,8 @@
     var texte = d
       ? "Le ciel ne marque pas de moment particulier aujourd'hui. Profite de cette pause pour relire ce que tu as écrit dans ton carnet."
       : "Le premier tirage arrive bientôt. Chaque moment fort du ciel, une carte de Marseille, un tirage et une question t'attendent ici. Prépare ton jeu et ton carnet.";
-    return '<section class="vide"><div class="dos">' + DOS + "</div>" +
-      '<div class="vide-texte"><span class="surtitre" style="font-size:17px">' + formatDate(now.date) + "</span>" +
+    return '<section class="vide"><div class="dos flotte apparait a0">' + DOS + "</div>" +
+      '<div class="vide-texte apparait a2"><span class="surtitre" style="font-size:17px">' + formatDate(now.date) + "</span>" +
       "<h1>Pas de tirage aujourd'hui</h1><p>" + texte + "</p>" +
       '<div class="encarts">' + encartP + encartD + "</div>" +
       '<a class="bouton grand" href="inscription.html">Recevoir le prochain tirage</a></div></section>';
@@ -176,8 +176,8 @@
       el.outerHTML = '<div class="encart panneau" style="max-width:480px"><span class="surtitre">Premier tirage</span><span class="grande">' + (p ? formatDate(p.date) : "Bientôt") + '</span><span class="petite">' + (p ? esc(p.moment) + " · " + dansCombien(ecartJours(now.date, p.date)) : "") + "</span></div>";
       return;
     }
-    el.innerHTML = passes.map(function (t) {
-      return '<a class="archive panneau" href="./?date=' + t.date + '">' + miniCarte(t) +
+    el.innerHTML = passes.map(function (t, i) {
+      return '<a class="archive panneau apparait" style="animation-delay:' + (0.1 + i * 0.06).toFixed(2) + 's" href="./?date=' + t.date + '">' + miniCarte(t) +
         '<span class="infos"><span class="surtitre">' + formatDate(t.date, { jour: false }) + '</span><span class="nom-carte">' + esc(t.carte) + '</span><span class="sous">' + esc(t.titre) + "</span></span></a>";
     }).join("");
   }
