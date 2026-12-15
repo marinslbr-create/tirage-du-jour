@@ -209,19 +209,21 @@ main{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;paddi
 .temoin .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)}
 .temoin .face-dos{transform:rotateY(180deg) translateZ(0)}
 @media (prefers-reduced-motion:no-preference){
-  .temoin.anim-carte{perspective:1600px}
+  /* La carte apparaît au centre de l'écran, se retourne, puis glisse à sa place (décalage --dx/--dy calculé en JS). */
+  .temoin.anim-carte{perspective:1600px;opacity:0;z-index:20}
   .temoin.anim-carte .flip{transform:rotateY(-180deg);will-change:transform}
-  /* La carte ne se retourne qu'une fois son image chargée (classe .pret ajoutée en JS). */
-  .temoin.anim-carte.pret .flip{animation:retourne 1.6s cubic-bezier(.65,0,.35,1) .2s both}
-  .temoin.anim-carte.pret{animation:souleve 1.6s cubic-bezier(.65,0,.35,1) .2s both}
+  .temoin.anim-carte.pret{animation:carte-entree .5s ease-out .05s both,carte-place 1s cubic-bezier(.65,0,.35,1) 1.85s both}
+  .temoin.anim-carte.pret .flip{animation:retourne 1.3s cubic-bezier(.65,0,.35,1) .45s both}
   .apparait{opacity:0;animation:apparait .9s cubic-bezier(.22,.61,.36,1) forwards}
-  .a0{animation-delay:.1s}.a1{animation-delay:1.3s}.a2{animation-delay:1.45s}.a3{animation-delay:1.6s}.a4{animation-delay:1.75s}.a5{animation-delay:2s}.a6{animation-delay:2.2s}
+  .a0{animation-delay:.1s}
+  main:not(.sans-carte) .a0{animation-delay:2.35s}.a1{animation-delay:2.4s}.a2{animation-delay:2.55s}.a3{animation-delay:2.7s}.a4{animation-delay:2.85s}.a5{animation-delay:3.1s}.a6{animation-delay:3.3s}
   .sans-carte .a1{animation-delay:.2s}.sans-carte .a2{animation-delay:.35s}.sans-carte .a3{animation-delay:.5s}.sans-carte .a4{animation-delay:.65s}.sans-carte .a5{animation-delay:.8s}.sans-carte .a6{animation-delay:.95s}
   .vide-texte.a2{animation-delay:.35s}
   .flotte{opacity:0;animation:apparait .8s cubic-bezier(.2,.7,.2,1) .1s forwards,flotte 7s ease-in-out 1s infinite}
 }
 @keyframes retourne{from{transform:rotateY(-180deg)}to{transform:rotateY(0deg)}}
-@keyframes souleve{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@keyframes carte-entree{from{opacity:0;transform:translate(var(--dx,0px),calc(var(--dy,0px) + 14px)) scale(var(--s,1))}to{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--s,1))}}
+@keyframes carte-place{from{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--s,1))}to{opacity:1;transform:none}}
 @keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes flotte{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1deg)}}
 .masque{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
