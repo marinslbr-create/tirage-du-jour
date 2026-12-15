@@ -59,7 +59,7 @@
 
   /* ---------- Données ---------- */
   function chargerJours() {
-    return fetch("data/jours.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
+    return fetch("data/jours.json?v=" + (document.currentScript ? "" : "") + Date.now().toString().slice(0, 7), { cache: "no-cache" }).then(function (r) { return r.json(); });
   }
   function trouver(jours, date) { for (var i = 0; i < jours.length; i++) if (jours[i].date === date) return jours[i]; return null; }
   function fortApres(jours, date) { for (var i = 0; i < jours.length; i++) if (jours[i].type === "fort" && jours[i].date > date) return jours[i]; return null; }
