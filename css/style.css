@@ -223,6 +223,28 @@ main{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;paddi
 .pied .marque{font-family:var(--f-titre);font-size:18px;color:var(--lune)}
 .pied nav{display:flex;gap:22px;flex-wrap:wrap}
 
+/* Animations */
+.temoin .flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.temoin .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.temoin .face-avant{transform:rotateY(0deg)}
+.temoin .face-dos{transform:rotateY(180deg)}
+.temoin .face-dos svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:no-preference){
+  .temoin.anim-carte{perspective:1400px}
+  .temoin.anim-carte .flip{transform:rotateY(180deg);animation:retourne 1.25s cubic-bezier(.45,.05,.2,1) .35s forwards}
+  .temoin.anim-carte::before{opacity:0;animation:halo-carte 1.8s ease-out 1s forwards}
+  .temoin.anim-carte .etincelle{opacity:0;animation:etincelle-in .7s ease-out 1.5s forwards}
+  .apparait{opacity:0;animation:apparait .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .a0{animation-delay:.1s}.a1{animation-delay:1.35s}.a2{animation-delay:1.55s}.a3{animation-delay:1.75s}.a4{animation-delay:1.95s}.a5{animation-delay:2.25s}.a6{animation-delay:2.45s}
+  .vide-texte.a2{animation-delay:.35s}
+  .flotte svg{animation:flotte 7s ease-in-out 1s infinite}
+}
+@keyframes retourne{0%{transform:rotateY(180deg) scale(.96)}55%{transform:rotateY(70deg) scale(1.03)}100%{transform:rotateY(0deg) scale(1)}}
+@keyframes halo-carte{0%{opacity:0}45%{opacity:.4}100%{opacity:.22}}
+@keyframes etincelle-in{from{opacity:0;transform:translateX(-50%) scale(.3) rotate(-45deg)}to{opacity:1;transform:translateX(-50%) scale(1) rotate(0)}}
+@keyframes apparait{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes flotte{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.2deg)}}
+
 /* Mobile */
 @media (max-width:860px){
   .entete-in{padding:14px 16px}
