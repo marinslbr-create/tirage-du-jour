@@ -326,3 +326,20 @@ main{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;paddi
   .archives{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
   .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 }
+
+/* Pagination des événements passés */
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--filet);padding-top:20px;margin-top:-48px}
+.pagination button{font:inherit;font-size:15px;color:var(--texte-calme);background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--wisteria);text-underline-offset:5px}
+.pagination button:hover{color:var(--lune)}
+.pagination button[disabled]{opacity:.35;cursor:default;text-decoration:none}
+.pagination .pages{font-family:var(--f-carte);font-size:16px;letter-spacing:.08em;color:var(--texte-calme);font-variant-numeric:lining-nums}
+.archives{min-height:0}
+
+/* Mobile : cartes du tirage centrées */
+@media (max-width:640px){
+  .positions{justify-items:center;max-width:420px;margin-left:auto;margin-right:auto;width:100%}
+  .positions .pos{align-items:center;text-align:center}
+  .positions[style*="--n:1"]{grid-template-columns:1fr}
+  .positions[style*="--n:1"] .lame{max-width:120px}
+  .pagination{margin-top:-24px}
+}
