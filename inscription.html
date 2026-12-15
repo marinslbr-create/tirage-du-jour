@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recevoir les tirages · Tirage du jour</title>
+<meta name="description" content="Un tirage de Tarot de Marseille pour chaque moment du ciel : une carte, un tirage et une question pour écrire dans ton carnet.">
+<meta name="theme-color" content="#032221">
+<meta property="og:title" content="Recevoir les tirages · Tirage du jour">
+<meta property="og:description" content="Un tirage de Tarot de Marseille pour chaque moment du ciel : une carte, un tirage et une question pour écrire dans ton carnet.">
+<meta property="og:image" content="images/cartes/le-chariot.jpg">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="inscription">
+<div class="fond" aria-hidden="true"><div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div><div class="halo h4"></div></div>
+<div class="etoiles" aria-hidden="true"></div>
+<svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<header class="entete">
+  <div class="entete-in">
+    <a class="logo" href="./">Tirage du jour</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="1" y1="1" x2="17" y2="1"/><line x1="1" y1="7" x2="17" y2="7"/><line x1="1" y1="13" x2="17" y2="13"/></svg></button>
+    <nav class="nav" id="nav"><a href="./">Tirage du jour</a><a href="precedents.html">Tirages précédents</a><a href="concept.html">Le concept</a><a class="bouton" href="inscription.html" aria-current="page">Recevoir les tirages</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="inscription">
+  <div class="inscription-texte">
+    <h1>Reçois chaque tirage</h1>
+    <p>Un email à 7h, le matin de chaque moment fort du ciel : la carte, le tirage et le prompt d'écriture, tout en un. Pas de spam, pas d'email les autres jours.</p>
+    <div class="temoin"><img src="images/cartes/le-chariot.jpg" alt="Le Chariot, arcane VII"></div>
+  </div>
+  <form class="formulaire panneau" id="form-inscription" novalidate>
+    <div class="champ">
+      <span class="surtitre">Dans chaque email</span>
+      <ul class="recap">
+        <li><svg width="16" height="16" viewBox="0 0 100 100" fill="#8D95EF" style="filter:drop-shadow(0 0 4px #8D95EF)"><path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44 Z"/></svg><span>Carte du jour<small>La carte et son message</small></span></li>
+        <li><svg width="16" height="16" viewBox="0 0 100 100" fill="#8D95EF" style="filter:drop-shadow(0 0 4px #8D95EF)"><path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44 Z"/></svg><span>Tirage du jour<small>Les positions à poser avec ton jeu</small></span></li>
+        <li><svg width="16" height="16" viewBox="0 0 100 100" fill="#8D95EF" style="filter:drop-shadow(0 0 4px #8D95EF)"><path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44 Z"/></svg><span>Journaling du jour<small>Le prompt d'écriture</small></span></li>
+      </ul>
+    </div>
+    <div class="champ">
+      <label class="surtitre" for="email">Adresse email</label>
+      <input type="email" id="email" name="EMAIL" autocomplete="email" placeholder="toi@exemple.fr" required>
+    </div>
+    <div class="piege" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></div>
+    <label class="accord"><input type="checkbox" name="accord"><span>J'accepte de recevoir un email à chaque tirage. Désinscription possible à tout moment, en un clic.</span></label>
+    <p class="erreur" role="alert"></p>
+    <button class="bouton" type="submit">Je m'inscris</button>
+    <p class="petit-texte">Bientôt aussi sur WhatsApp.</p>
+  </form>
+</section>
+</main>
+<footer class="pied">
+  <div class="pied-in">
+    <span><span class="marque">Tirage du jour</span> · Un tirage de Marseille pour chaque moment du ciel</span>
+    <nav><a href="concept.html">Le concept</a><a href="mentions-legales.html">Mentions légales</a><a data-contact hidden href="#">Contact</a></nav>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
