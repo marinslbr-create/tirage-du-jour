@@ -180,17 +180,19 @@
     var croix = e.zones && e.zones.some(Boolean);
     var lis = e.positions.map(function (p, i) {
       var z = croix && e.zones[i] ? ' style="grid-area:' + e.zones[i] + '"' : "";
-      return '<li class="pos"' + z + ">" + lame(["", "v2", "v3", "v2", ""][i % 5], pastille(ROMAIN[i])) + '<span class="legende">' + fr(p) + "</span></li>";
+      return '<li class="pos"' + z + '><button class="carte-pos" type="button" aria-label="Retourner la carte ' + ROMAIN[i] + '" data-sens="' + esc(p) + '">' +
+        '<span class="face face-dos">' + lame("", pastille(ROMAIN[i])) + '</span>' +
+        '<span class="face face-avant"><span class="num">' + ROMAIN[i] + '</span><span class="sens">' + fr(p) + '</span></span></button></li>';
     }).join("");
     var notes = "";
     if (e.reference) notes += "<p>Tirage de référence : " + fr(e.reference.replace(/\s*:$/, ".")) + "</p>";
-    return '<section class="section-filet apparait ' + (cls || "a5") + '">' +
+    return '<section class="section-filet tirage apparait ' + (cls || "a5") + '">' +
       '<div class="col-gauche"><span class="surtitre">' + surtitre + "</span>" + (titre ? "<h2>" + fr(titre) + "</h2>" : "") + notes + "</div>" +
-      '<ol class="positions' + (croix ? " croix" : "") + '" style="--n:' + e.positions.length + '">' + lis + "</ol></section>";
+      '<ol class="positions' + (croix ? " croix" : "") + '" style="--n:' + e.positions.length + '">' + lis + '</ol><p class="aide-tirage">Tire tes cartes avec ton jeu, puis touche chaque carte pour lire sa position.</p></section>';
   }
   function blocEcrire(prompt, cls, label) {
-    return '<section class="section-filet apparait ' + (cls || "a6") + '">' +
-      '<div class="col-gauche"><span class="surtitre">' + (label || "À écrire") + '</span><p style="margin-top:12px;font-size:15px">Prends ton carnet et écris, idéalement sans t\'arrêter ni te relire.</p></div>' +
+    return '<section class="section-filet ecrire apparait ' + (cls || "a6") + '">' +
+      '<div class="col-gauche"><span class="surtitre">' + (label || "À écrire") + '</span><p>Prends ton carnet et écris, idéalement sans t\'arrêter ni te relire.</p></div>' +
       '<p class="question">' + fr(prompt) + "</p></section>";
   }
   function libelleTirage(e) {
@@ -213,12 +215,12 @@
     var mots = e.theme ? '<p class="mots apparait a3">' + fr(e.theme.charAt(0).toUpperCase() + e.theme.slice(1)) + ".</p>" : "";
     var droite = esc(e.moment) + (e.plage && /[–-]/.test(e.plage) ? " · jusqu'au " + esc(e.plage.split(/[–-]/)[1].trim().replace(/ 20\d\d$/, "")) : "");
     var hero = c
-      ? '<div class="jour-grille">' +
+      ? '<div class="majeste">' +
+          '<h1 class="titre-geant revele" style="--n:' + titre.length + '">' + fr(titre) + '</h1>' +
           '<div class="temoin"><button class="flip" type="button" aria-label="Retourner la carte du jour"><span class="face face-dos">' + lame("dos", "", "") + '</span><span class="face face-avant">' + carte(c) + '<span class="reflet" aria-hidden="true"></span></span></button></div>' +
-          '<div class="jour-texte">' +
-            '<div class="invitation" aria-hidden="true"><span class="surtitre">Ta carte du jour</span><p class="invite-titre">Prends une inspiration, puis retourne ta carte.</p><p class="invite-aide">Touche la carte pour la découvrir.</p></div>' +
-            '<span class="surtitre revele r1">' + surtitre + '</span><h1 class="titre-carte revele r2">' + fr(titre) + "</h1>" + mots.replace('apparait a3', 'revele r3') + '<div class="revele r4">' + texte + "</div></div>" +
-        "</div>"
+          '<div class="sous-carte"><p class="invitation" aria-hidden="true">Prends une inspiration, puis touche la carte pour la retourner.</p><span class="surtitre revele r1">' + surtitre + '</span></div>' +
+        '</div>' +
+        '<div class="chapeau revele r3">' + mots.replace(' apparait a3', '') + texte + '</div>'
       : '<div class="jour-seul"><span class="surtitre apparait a1">' + surtitre + '</span><h1 class="titre-carte moyen apparait a2">' + fr(titre) + "</h1>" + mots + '<div class="apparait a4">' + texte + "</div></div>";
     var html = '<section class="jour' + (c ? " carte-cachee" : "") + '">' + bandeau(e.date, droite, esc(e.moment.split(" en ")[0].replace(/^Retirage : /, "Retirage"))) + hero + "</section>" +
       blocTirage(e, libelleTirage(e), e.titre || (e.reference ? e.moment.replace(/^Retirage : /, "") : ""), "a5");
@@ -274,6 +276,7 @@
       if (lienEv && e && e.type === "fort") lienEv.setAttribute("aria-current", "page");
     }
     preparerCarte(main, date, aujourdhui);
+    preparerTirage(main);
   }
   // La carte du jour se pose face cachée : la personne la retourne elle-même (clic, tap, Entrée ou Espace).
   // Une fois retournée, elle le reste pour la journée. Les jours passés s'affichent carte retournée.
@@ -317,6 +320,17 @@
         temoin.style.setProperty("--tx", "0deg"); temoin.style.setProperty("--ty", "0deg");
       });
     }
+  }
+
+  // Cartes du tirage : chacune se retourne au clic ou au tap et montre le sens de sa position.
+  function preparerTirage(main) {
+    main.addEventListener("click", function (ev) {
+      var b = ev.target.closest(".carte-pos");
+      if (!b || b.classList.contains("retournee")) return;
+      b.classList.add("retournee");
+      b.setAttribute("aria-label", "Carte " + b.querySelector(".num").textContent + " : " + b.getAttribute("data-sens"));
+      b.setAttribute("aria-disabled", "true");
+    });
   }
 
   /* ---------- Événements astro ---------- */
