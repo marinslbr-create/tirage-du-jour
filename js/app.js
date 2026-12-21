@@ -184,13 +184,14 @@
   // Encart d'inscription en bas de la page du jour : l'email se saisit sans changer de page
   function encartInscription() {
     return '<section class="encart-inscription apparait a6"><form class="encart" data-inscription novalidate>' +
+      '<span class="surtitre">À recevoir</span>' +
       '<h2>Demain, 7h, la carte t’attend</h2>' +
       '<p>Chaque matin dans ta boîte : la carte, le tirage et la question du jour.</p>' +
-      '<label class="masque" for="email-encart">Adresse email</label><input type="email" id="email-encart" name="EMAIL" autocomplete="email" placeholder="prenom@exemple.fr" required>' +
+      '<div class="ligne-email"><label class="masque" for="email-encart">Adresse email</label><input type="email" id="email-encart" name="EMAIL" autocomplete="email" placeholder="prenom@exemple.fr" required>' +
+      '<button class="bouton" type="submit">Recevoir le tirage de demain</button></div>' +
       '<div class="piege" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></div>' +
       '<label class="accord"><input type="checkbox" name="accord"><span>J’accepte de recevoir un email chaque matin. Désinscription en un clic.</span></label>' +
-      '<p class="erreur" role="alert"></p>' +
-      '<button class="bouton" type="submit">Recevoir le tirage de demain</button></form></section>';
+      '<p class="erreur" role="alert"></p></form></section>';
   }
 
   function blocTirage(e, surtitre, titre, cls) {
@@ -412,7 +413,7 @@
       fetch(CFG.brevoFormAction, { method: "POST", mode: "no-cors", body: data })
         .then(function () {
           if (!encart) { location.href = "confirmation.html"; return; }
-          form.innerHTML = '<h2>C’est noté</h2><p role="status">Confirme ton adresse dans l’email que tu vas recevoir. Ensuite, la carte t’attendra chaque matin à ' + (CFG.heureEnvoi || 7) + 'h.</p>';
+          form.innerHTML = '<span class="surtitre">À recevoir</span><h2>C’est noté</h2><p role="status">Confirme ton adresse dans l’email que tu vas recevoir. Ensuite, la carte t’attendra chaque matin à ' + (CFG.heureEnvoi || 7) + 'h.</p>';
         })
         .catch(function () {
           bouton.disabled = false; bouton.textContent = libelle;
