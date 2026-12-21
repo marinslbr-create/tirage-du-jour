@@ -10,16 +10,12 @@
 <meta property="og:description" content="Un tirage de Tarot de Marseille pour chaque moment du ciel : une carte, un tirage et une question pour écrire dans ton carnet.">
 <meta property="og:image" content="images/cartes/le-chariot.jpg">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=202612211245">
+<link rel="stylesheet" href="css/style.css?v=202612211430">
 </head>
 <body data-page="mentions">
 <svg class="grain-page" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header class="entete">
-  <div class="entete-in">
-    <a class="logo" href="./">Tirage du jour</a>
-    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="1" y1="1" x2="19" y2="1"/><line x1="1" y1="11" x2="19" y2="11"/></svg></button>
-    <nav class="nav" id="nav"><a href="./">Aujourd'hui</a><a href="precedents.html">Événements astro</a><a href="concept.html">Le concept</a><a class="bouton" href="inscription.html">Recevoir chaque jour</a></nav>
-  </div>
+  <div class="entete-in"><a class="logo" href="./">Tirage du jour</a></div>
 </header>
 <main>
 
@@ -37,11 +33,11 @@
 </main>
 <footer class="pied">
   <div class="pied-in">
-    <span><span class="marque">Tirage du jour</span> · Un tirage de Marseille pour chaque moment du ciel</span>
-    <nav><a href="concept.html">Le concept</a><a href="mentions-legales.html">Mentions légales</a><a data-contact hidden href="#">Contact</a></nav>
+    <a class="marque" href="./">Tirage du jour</a>
+    <nav aria-label="Pied de page"><a href="precedents.html">Le calendrier du ciel</a><a href="concept.html">Le rituel</a><a href="mentions-legales.html" aria-current="page">Mentions légales</a><a data-contact hidden href="#">Contact</a></nav>
   </div>
 </footer>
-<script src="js/config.js?v=202612211245"></script>
-<script src="js/app.js?v=202612211245"></script>
+<script src="js/config.js?v=202612211430"></script>
+<script src="js/app.js?v=202612211430"></script>
 </body>
 </html>
