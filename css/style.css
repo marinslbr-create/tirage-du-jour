@@ -403,7 +403,7 @@ main{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;paddi
 .carte-revelee .chapeau,.carte-retournee .chapeau{display:flex}
 @media (prefers-reduced-motion:no-preference){
   .carte-retournee .titre-geant{opacity:0;animation:geant 1.4s cubic-bezier(.22,.61,.36,1) 1s forwards}
-  .carte-revelee .titre-geant{opacity:0;animation:geant 1.2s cubic-bezier(.22,.61,.36,1) .15s forwards}
+  .carte-revelee .titre-geant{opacity:0;animation:geant 1.2s cubic-bezier(.22,.61,.36,1) .85s forwards}
 }
 @keyframes geant{from{opacity:0;transform:translate(-50%,-50%) scale(.94);letter-spacing:.02em}to{opacity:1;transform:translate(-50%,-50%) scale(1);letter-spacing:0}}
 
