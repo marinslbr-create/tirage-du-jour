@@ -460,3 +460,62 @@ main{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;paddi
 .section-filet.tirage .positions{justify-items:stretch}
 .section-filet.tirage .pos{width:100%}
 @media (max-width:640px){.section-filet.tirage .positions{max-width:none}}
+
+/* ============ Parcours de la page (audit DA, 21/12/2026) ============ */
+/* En-tête : le logo seul */
+.entete{border-bottom:0}
+body[data-page="accueil"] main{padding-top:8px}
+/* Couverture plein écran : carte + titre, date en folio */
+.couverture{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.couverture .majeste{gap:0;padding-top:0}
+.couverture .majeste .temoin{height:clamp(400px,calc(100svh - 210px),880px)}
+.couverture .titre-geant{top:50%}
+.folio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;font-family:var(--f-texte);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--texte-calme)}
+.folio .court{display:none}
+.folio-droite{text-align:right}
+.folio-centre{display:flex;justify-content:center;min-width:24px}
+.folio .invitation{display:none;margin:0;font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;color:var(--texte-calme)}
+.carte-cachee .folio .invitation{display:block}
+.folio .trait{display:block;width:1px;height:28px;background:rgba(255,240,255,.45)}
+.carte-cachee .folio .trait{display:none}
+/* Le message du jour, en une colonne */
+.couverture .chapeau{position:relative;margin-top:50px;padding-top:64px}
+.couverture .chapeau::before{content:"";position:absolute;top:0;left:50%;width:min(1072px,calc(100vw - 48px));transform:translateX(-50%);border-top:1px solid var(--filet)}
+/* À tirer : centré */
+.section-filet.tirage .col-gauche{max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.section-filet.tirage .col-gauche h2{font-size:34px}
+.section-filet.tirage .positions{justify-content:center}
+/* Encart d'inscription, centré après la question */
+.encart-inscription{border-top:1px solid var(--filet);padding-top:72px;display:flex;justify-content:center}
+.encart{width:100%;max-width:460px;padding:36px 32px 32px;border:1px solid rgba(207,207,230,0.4);border-radius:10px;display:flex;flex-direction:column;gap:14px;text-align:center;background:var(--encre)}
+.encart h2{margin:0;font-family:var(--f-texte);font-weight:400;font-size:30px;line-height:1.2;color:var(--lune)}
+.encart p{margin:0;font-size:16px;line-height:1.55;color:var(--texte-calme)}
+.encart input[type=email]{font:inherit;font-size:16px;color:var(--texte);background:var(--encre-2);border:1px solid rgba(207,207,230,0.4);border-radius:6px;padding:14px 16px;min-height:50px;margin-top:6px}
+.encart input[type=email]::placeholder{color:var(--placeholder)}
+.encart input[type=email]:focus{outline:none;border-color:var(--wisteria)}
+.encart .accord{text-align:left}
+.encart .erreur:empty{display:none}
+.encart .bouton{width:100%}
+/* Pied de page : la navigation */
+.pied .marque{text-decoration:none}
+.pied nav a{text-decoration:none;color:var(--texte-calme);padding:10px 0}
+.pied nav a:hover{color:var(--lune)}
+.pied nav a[aria-current="page"]{color:var(--lune);text-decoration:underline;text-decoration-color:var(--wisteria);text-decoration-thickness:2px;text-underline-offset:7px}
+
+@media (max-width:860px){
+  body[data-page="accueil"] main{padding-top:4px}
+  .couverture{min-height:calc(100svh - 64px);gap:14px;justify-content:flex-start}
+  .couverture .majeste{gap:14px;min-height:0}
+  .couverture .majeste .temoin{height:auto;width:min(100%,calc((100svh - 260px) * .5825))}
+  .folio{grid-template-columns:1fr 1fr;row-gap:10px;font-size:11px;letter-spacing:.1em}
+  .folio .long{display:none}.folio .court{display:inline}
+  .folio-centre{grid-column:1 / -1;order:-1}
+  .folio .trait{height:20px}
+  .couverture .chapeau{margin-top:28px;padding-top:40px}
+  .couverture .chapeau::before{width:calc(100vw - 32px)}
+  .section-filet.tirage .col-gauche h2{font-size:28px}
+  .encart-inscription{padding-top:48px}
+  .encart{padding:28px 20px 24px}
+  .encart h2{font-size:26px}
+  .pied-in{flex-direction:column;align-items:flex-start}
+}
