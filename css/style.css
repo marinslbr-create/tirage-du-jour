@@ -389,3 +389,74 @@ main{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;paddi
 }
 @media (max-width:640px){.bandeau{font-size:11px;letter-spacing:.1em}}
 @media (prefers-reduced-motion:reduce){.temoin .flip{transition:none}}
+
+/* ============ Accueil : la carte en majesté ============ */
+.majeste{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:8px}
+.majeste .temoin{position:relative;z-index:2;width:auto;height:clamp(420px,calc(100vh - 300px),880px);aspect-ratio:300/515;margin:0;order:0;align-self:center}
+.titre-geant{position:absolute;z-index:1;left:50%;top:calc(50% - 30px);transform:translate(-50%,-50%);width:100vw;margin:0;text-align:center;white-space:nowrap;pointer-events:none;
+  font-family:var(--f-titre);font-weight:400;line-height:1;color:var(--lune);font-size:min(22vw,calc(230vw / var(--n,10)))}
+.sous-carte{min-height:24px;display:flex;justify-content:center;text-align:center}
+.carte-cachee .invitation{display:block;margin:0;padding:0;font-size:16px;color:var(--texte-calme)}
+.chapeau{width:100%;max-width:640px;margin:24px auto 0;display:flex;flex-direction:column}
+.chapeau .mots{margin:0 0 28px;font-size:22px;line-height:1.45;color:var(--lune);text-align:center}
+.chapeau .message{max-width:none;margin-top:0}
+.carte-revelee .chapeau,.carte-retournee .chapeau{display:flex}
+@media (prefers-reduced-motion:no-preference){
+  .carte-retournee .titre-geant{opacity:0;animation:geant 1.4s cubic-bezier(.22,.61,.36,1) 1s forwards}
+  .carte-revelee .titre-geant{opacity:0;animation:geant 1.2s cubic-bezier(.22,.61,.36,1) .15s forwards}
+}
+@keyframes geant{from{opacity:0;transform:translate(-50%,-50%) scale(.94);letter-spacing:.02em}to{opacity:1;transform:translate(-50%,-50%) scale(1);letter-spacing:0}}
+
+/* Tirage sur toute la largeur, cartes à retourner */
+.section-filet.tirage{display:block}
+.section-filet.tirage .col-gauche{max-width:640px}
+.section-filet.tirage .positions{margin-top:40px;gap:40px}
+.positions .pos{align-items:center;perspective:1200px}
+.carte-pos{position:relative;display:block;width:100%;max-width:300px;aspect-ratio:150/258;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;container-type:inline-size;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateY(-180deg);transition:transform 1.1s cubic-bezier(.45,0,.2,1);-webkit-tap-highlight-color:transparent}
+.carte-pos.retournee{transform:rotateY(0deg);cursor:default}
+.carte-pos .face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px}
+.carte-pos .face-dos{transform:rotateY(180deg) translateZ(0)}
+.carte-pos .face-dos .lame{width:100%;height:100%;max-width:none;aspect-ratio:auto}
+.carte-pos .face-avant{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10cqw;padding:14cqw 10cqw;text-align:center;background:var(--encre-2);border:1px solid rgba(207,207,230,0.4);box-shadow:inset 0 0 0 7px var(--encre-2),inset 0 0 0 8px rgba(255,240,255,.25)}
+.carte-pos .num{font-family:var(--f-chiffre);font-size:18cqw;line-height:1;color:var(--wisteria)}
+.carte-pos .sens{font-size:max(13px,10cqw);line-height:1.3;color:var(--lune)}
+.carte-pos:focus-visible{outline:none}
+.carte-pos:focus-visible .face{outline:2px solid var(--wisteria);outline-offset:6px}
+@media (hover:hover){.carte-pos:not(.retournee):hover{transform:rotateY(-180deg) translateY(-6px)}}
+.positions.croix .carte-pos{max-width:150px}
+.aide-tirage{margin:28px 0 0;font-size:15px;color:var(--texte-calme);text-align:center}
+
+/* La question d'écriture occupe un écran */
+.section-filet.ecrire{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px;text-align:center}
+.section-filet.ecrire .col-gauche{align-items:center}
+.section-filet.ecrire .col-gauche p{margin:10px 0 0;font-size:15px;max-width:380px}
+.section-filet.ecrire .question{max-width:900px;font-size:64px;line-height:1.15}
+
+@media (prefers-reduced-motion:reduce){.carte-pos{transition:none}}
+
+/* Mobile : la carte seule sur le premier écran */
+@media (max-width:860px){
+  .jour{gap:16px}
+  .majeste{min-height:calc(100svh - 150px);gap:14px;padding-top:0;justify-content:flex-start}
+  .majeste .temoin{height:auto;width:min(100%,calc((100svh - 250px) * .5825));order:0}
+  .titre-geant{position:static;order:1;transform:none;width:auto;white-space:normal;font-size:min(14vw,60px)}
+  .sous-carte{order:2}
+  .carte-revelee .sous-carte .surtitre,.carte-retournee .sous-carte .surtitre{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .carte-retournee .titre-geant,.carte-revelee .titre-geant{animation-name:apparait}
+  }
+  .chapeau{margin-top:12px}
+  .chapeau .mots{font-size:19px;text-align:left}
+  .section-filet.tirage .positions{margin-top:24px;gap:14px}
+  .carte-pos{max-width:120px}
+  .positions.croix .carte-pos{max-width:96px}
+  .carte-pos .sens{font-size:max(11px,9cqw)}
+  .aide-tirage{font-size:14px}
+  .section-filet.ecrire{min-height:80svh;gap:24px}
+  .section-filet.ecrire .question{font-size:34px}
+}
+@media (max-width:400px){.section-filet.ecrire .question{font-size:30px}}
+.section-filet.tirage .positions{justify-items:stretch}
+.section-filet.tirage .pos{width:100%}
+@media (max-width:640px){.section-filet.tirage .positions{max-width:none}}
