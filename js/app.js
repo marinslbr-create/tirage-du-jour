@@ -41,10 +41,106 @@
   var ROMAIN = ["I", "II", "III", "IIII", "V", "VI"];
   var NB = { 1: "une carte", 2: "deux cartes", 3: "trois cartes", 4: "quatre cartes", 5: "cinq cartes" };
 
+  /* ---------- Position des astres ---------- */
+  // Positions géocentriques approchées (méthode de P. Schlyter, ~1 à 2' pour les planètes, ~1° pour la Lune).
+  function rad(x){return x*Math.PI/180}
+  function norm(x){x%=360;return x<0?x+360:x}
+  function astro(iso){
+    var p=iso.split("-"); var jd=Date.UTC(+p[0],+p[1]-1,+p[2],12)/86400000+2440587.5; var d=jd-2451543.5;
+    function orb(N,i,w,a,e,M){
+      M=rad(norm(M)); var E=M+e*Math.sin(M)*(1+e*Math.cos(M));
+      for(var k=0;k<6;k++)E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+      var xv=a*(Math.cos(E)-e), yv=a*Math.sqrt(1-e*e)*Math.sin(E);
+      var v=Math.atan2(yv,xv), r=Math.hypot(xv,yv); N=rad(N);i=rad(i);w=rad(w);
+      return {x:r*(Math.cos(N)*Math.cos(v+w)-Math.sin(N)*Math.sin(v+w)*Math.cos(i)), y:r*(Math.sin(N)*Math.cos(v+w)+Math.cos(N)*Math.sin(v+w)*Math.cos(i))};
+    }
+    var s=orb(0,0,282.9404+4.70935e-5*d,1,0.016709-1.151e-9*d,356.0470+0.9856002585*d);
+    var soleil=norm(Math.atan2(s.y,s.x)*180/Math.PI);
+    var m=orb(125.1228-0.0529538083*d,5.1454,318.0634+0.1643573223*d,60.2666,0.0549,115.3654+13.0649929509*d);
+    var lune=norm(Math.atan2(m.y,m.x)*180/Math.PI);
+    // Principales perturbations de la Lune
+    var Ms=norm(356.0470+0.9856002585*d), Mm=norm(115.3654+13.0649929509*d), Nm=norm(125.1228-0.0529538083*d), wm=norm(318.0634+0.1643573223*d);
+    var Ls=norm(Ms+282.9404+4.70935e-5*d), Lm=norm(Mm+wm+Nm), D=Lm-Ls, F=Lm-Nm;
+    lune=norm(lune-1.274*Math.sin(rad(Mm-2*D))+0.658*Math.sin(rad(2*D))-0.186*Math.sin(rad(Ms))-0.059*Math.sin(rad(2*Mm-2*D))-0.057*Math.sin(rad(Mm-2*D+Ms))+0.053*Math.sin(rad(Mm+2*D))+0.046*Math.sin(rad(2*D-Ms))+0.041*Math.sin(rad(Mm-Ms))-0.035*Math.sin(rad(D))-0.031*Math.sin(rad(Mm+Ms)));
+    var el=[["mercure",48.3313+3.24587e-5*d,7.0047+5e-8*d,29.1241+1.01444e-5*d,0.387098,0.205635+5.59e-10*d,168.6562+4.0923344368*d],
+      ["venus",76.6799+2.4659e-5*d,3.3946+2.75e-8*d,54.891+1.38374e-5*d,0.72333,0.006773-1.302e-9*d,48.0052+1.6021302244*d],
+      ["mars",49.5574+2.11081e-5*d,1.8497-1.78e-8*d,286.5016+2.92961e-5*d,1.523688,0.093405+2.516e-9*d,18.6021+0.5240207766*d],
+      ["jupiter",100.4542+2.76854e-5*d,1.303-1.557e-7*d,273.8777+1.64505e-5*d,5.20256,0.048498+4.469e-9*d,19.895+0.0830853001*d],
+      ["saturne",113.6634+2.3898e-5*d,2.4886-1.081e-7*d,339.3939+2.97661e-5*d,9.55475,0.055546-9.499e-9*d,316.967+0.0334442282*d]];
+    var out={soleil:soleil,lune:lune};
+    el.forEach(function(q){var h=orb(q[1],q[2],q[3],q[4],q[5],q[6]); out[q[0]]=norm(Math.atan2(h.y+s.y,h.x+s.x)*180/Math.PI);});
+    var elong=norm(lune-soleil); out.phase=(1-Math.cos(rad(elong)))/2; out.croissante=elong<180;
+    return out;
+  }
+
+  /* ---------- Dos de carte : le ciel du jour ---------- */
+  // La Lune (à sa vraie phase), le Soleil et les planètes visibles à l'œil nu, placés selon leur longitude
+  // écliptique du jour (0° Bélier à gauche, sens inverse des aiguilles d'une montre) et reliés en constellation
+  // dans l'ordre du zodiaque, d'un trait irrégulier comme à la plume.
+  var CIELS = {};
+  function cielSVG(iso) {
+    if (CIELS[iso]) return CIELS[iso];
+    var a = astro(iso);
+    var graine = 0; for (var i = 0; i < iso.length; i++) graine = (graine * 31 + iso.charCodeAt(i)) >>> 0;
+    function alea() { graine = (graine + 0x6D2B79F5) >>> 0; var t = graine; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    var cx = 150, cy = 257, ky = 1.55;
+    function pos(lon, r) { var t = lon * Math.PI / 180; return [cx - r * Math.cos(t), cy + r * ky * Math.sin(t)]; }
+    function f(n) { return n.toFixed(1); }
+    var corps = [
+      { nom: "lune", r: 120 }, { nom: "soleil", r: 96 }, { nom: "mercure", r: 46 }, { nom: "venus", r: 64 },
+      { nom: "mars", r: 80 }, { nom: "jupiter", r: 106 }, { nom: "saturne", r: 112 }
+    ].map(function (c) { c.lon = a[c.nom]; c.p = pos(c.lon, c.r); return c; }).sort(function (x, y) { return x.lon - y.lon; });
+    // On ouvre la constellation au plus grand vide du zodiaque.
+    var gros = 0, ouv = 0;
+    corps.forEach(function (c, k) { var suiv = corps[(k + 1) % corps.length], g = (suiv.lon - c.lon + 360) % 360; if (g > gros) { gros = g; ouv = (k + 1) % corps.length; } });
+    var ordre = corps.slice(ouv).concat(corps.slice(0, ouv));
+    var s = '<svg class="ciel" viewBox="0 0 300 515" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">';
+    // Poussière d'étoiles
+    for (i = 0; i < 46; i++) s += '<circle cx="' + f(14 + alea() * 272) + '" cy="' + f(14 + alea() * 487) + '" r="' + (0.4 + alea() * 0.8).toFixed(2) + '" fill="#FFF0FF" opacity="' + (0.15 + alea() * 0.4).toFixed(2) + '"/>';
+    // Écliptique et douze repères
+    var e = "";
+    for (i = 0; i <= 72; i++) { var pe = pos(i * 5, 132 + (alea() - .5) * 2.4); e += (i ? " L" : "M") + f(pe[0]) + " " + f(pe[1]); }
+    s += '<path d="' + e + '" fill="none" stroke="#FFF0FF" stroke-opacity=".15" stroke-width=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+    for (i = 0; i < 12; i++) { var p1 = pos(i * 30, 127), p2 = pos(i * 30, 137); s += '<line x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '" stroke="#FFF0FF" stroke-opacity=".22" stroke-width=".8" vector-effect="non-scaling-stroke"/>'; }
+    // Le trait, deux passages de plume légèrement décalés
+    [0.85, 0.35].forEach(function (op, passe) {
+      var d = "M" + f(ordre[0].p[0] + (alea() - .5) * 2) + " " + f(ordre[0].p[1] + (alea() - .5) * 2);
+      for (var k = 1; k < ordre.length; k++) {
+        var A = ordre[k - 1].p, B = ordre[k].p, dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1;
+        var morceaux = Math.max(2, Math.round(L / 28));
+        for (var m = 1; m <= morceaux; m++) {
+          var t0 = (m - .5) / morceaux, t1 = m / morceaux, j = (passe ? 3.2 : 2.2);
+          var qx = A[0] + dx * t0 - dy / L * (alea() - .5) * j * 2, qy = A[1] + dy * t0 + dx / L * (alea() - .5) * j * 2;
+          var ex = m === morceaux ? B[0] + (alea() - .5) * 1.5 : A[0] + dx * t1 + (alea() - .5) * j, ey = m === morceaux ? B[1] + (alea() - .5) * 1.5 : A[1] + dy * t1 + (alea() - .5) * j;
+          d += " Q" + f(qx) + " " + f(qy) + " " + f(ex) + " " + f(ey);
+        }
+      }
+      s += '<path d="' + d + '" fill="none" stroke="#FFF0FF" stroke-opacity="' + op + '" stroke-width="' + (passe ? .6 : 1.2) + '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+    });
+    // Les astres
+    corps.forEach(function (c) {
+      var x = c.p[0], y = c.p[1];
+      if (c.nom === "lune") {
+        var R = 11, k = a.phase, rx = Math.abs(1 - 2 * k) * R, cr = a.croissante;
+        s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + (R + 3) + '" fill="#070D14"/><circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + R + '" fill="none" stroke="#FFF0FF" stroke-opacity=".45" stroke-width=".8" vector-effect="non-scaling-stroke"/>';
+        if (k > 0.02) s += '<path d="M' + f(x) + " " + f(y - R) + " A" + R + " " + R + " 0 0 " + (cr ? 1 : 0) + " " + f(x) + " " + f(y + R) + " A" + f(rx) + " " + R + " 0 0 " + (cr ? (k < .5 ? 0 : 1) : (k < .5 ? 1 : 0)) + " " + f(x) + " " + f(y - R) + 'Z" fill="#FFF0FF"/>';
+        return;
+      }
+      var Lb = c.nom === "soleil" ? 10 : c.nom === "jupiter" || c.nom === "venus" ? 6.5 : 5, w = Lb * 0.22;
+      var coul = c.nom === "soleil" ? "#8D95EF" : "#FFF0FF";
+      s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Lb + 3) + '" fill="#070D14" opacity=".8"/>';
+      s += '<path d="M' + f(x) + " " + f(y - Lb) + " L" + f(x + w) + " " + f(y - w) + " L" + f(x + Lb) + " " + f(y) + " L" + f(x + w) + " " + f(y + w) + " L" + f(x) + " " + f(y + Lb) + " L" + f(x - w) + " " + f(y + w) + " L" + f(x - Lb) + " " + f(y) + " L" + f(x - w) + " " + f(y - w) + 'Z" fill="' + coul + '"/>';
+    });
+    // Cadre intérieur
+    s += '<rect x="10" y="10" width="280" height="495" rx="3" fill="none" stroke="#FFF0FF" stroke-opacity=".3" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg>';
+    return (CIELS[iso] = s);
+  }
+
   /* ---------- Cartes ---------- */
+  var dateCiel = null; // jour dont le dos de carte montre le ciel
   // Lame en dégradé granuleux : dos de carte, emplacement du tirage ou arcane sans illustration.
   function lame(cls, contenu, label) {
-    return '<div class="lame ' + (cls || "") + '"' + (label ? ' role="img" aria-label="' + esc(label) + '"' : ' aria-hidden="true"') + ">" + (contenu || "") + "</div>";
+    return '<div class="lame ' + (cls || "") + '"' + (label ? ' role="img" aria-label="' + esc(label) + '"' : ' aria-hidden="true"') + ">" + cielSVG(dateCiel || maintenant().date) + (contenu || "") + "</div>";
   }
   function pastille(n) { return n ? '<span class="pastille-num">' + esc(n) + "</span>" : ""; }
   function carte(c) {
@@ -118,11 +214,13 @@
     var droite = esc(e.moment) + (e.plage && /[–-]/.test(e.plage) ? " · jusqu'au " + esc(e.plage.split(/[–-]/)[1].trim().replace(/ 20\d\d$/, "")) : "");
     var hero = c
       ? '<div class="jour-grille">' +
-          '<div class="temoin anim-carte"><div class="flip"><div class="face face-dos">' + lame("dos", "", "") + '</div><div class="face face-avant">' + carte(c) + "</div></div></div>" +
-          '<div class="jour-texte"><span class="surtitre apparait a1">' + surtitre + '</span><h1 class="titre-carte apparait a2">' + fr(titre) + "</h1>" + mots + '<div class="apparait a4">' + texte + "</div></div>" +
+          '<div class="temoin"><button class="flip" type="button" aria-label="Retourner la carte du jour"><span class="face face-dos">' + lame("dos", "", "") + '</span><span class="face face-avant">' + carte(c) + '<span class="reflet" aria-hidden="true"></span></span></button></div>' +
+          '<div class="jour-texte">' +
+            '<div class="invitation" aria-hidden="true"><span class="surtitre">Ta carte du jour</span><p class="invite-titre">Prends une inspiration, puis retourne ta carte.</p><p class="invite-aide">Touche la carte pour la découvrir.</p></div>' +
+            '<span class="surtitre revele r1">' + surtitre + '</span><h1 class="titre-carte revele r2">' + fr(titre) + "</h1>" + mots.replace('apparait a3', 'revele r3') + '<div class="revele r4">' + texte + "</div></div>" +
         "</div>"
       : '<div class="jour-seul"><span class="surtitre apparait a1">' + surtitre + '</span><h1 class="titre-carte moyen apparait a2">' + fr(titre) + "</h1>" + mots + '<div class="apparait a4">' + texte + "</div></div>";
-    var html = '<section class="jour">' + bandeau(e.date, droite, esc(e.moment.split(" en ")[0].replace(/^Retirage : /, "Retirage"))) + hero + "</section>" +
+    var html = '<section class="jour' + (c ? " carte-cachee" : "") + '">' + bandeau(e.date, droite, esc(e.moment.split(" en ")[0].replace(/^Retirage : /, "Retirage"))) + hero + "</section>" +
       blocTirage(e, libelleTirage(e), e.titre || (e.reference ? e.moment.replace(/^Retirage : /, "") : ""), "a5");
     (e.extras || []).forEach(function (x) {
       html += blocTirage(x, "Aussi aujourd'hui · " + fr(x.moment), x.titre || "", "a5");
@@ -162,6 +260,7 @@
     var demande = params.get("date");
     var date = demande && /^\d{4}-\d{2}-\d{2}$/.test(demande) && demande <= now.date ? demande : now.date;
     var e = trouver(jours, date), aujourdhui = date === now.date;
+    dateCiel = date;
     main.classList.toggle("sans-carte", !(e && e.type === "fort" && e.carte));
     if (!e) main.innerHTML = rendreHors(jours, now);
     else if (e.type === "fort") main.innerHTML = rendreFort(e, aujourdhui);
@@ -174,29 +273,50 @@
       if (lienAuj) lienAuj.removeAttribute("aria-current");
       if (lienEv && e && e.type === "fort") lienEv.setAttribute("aria-current", "page");
     }
-    preparerCarte(main);
+    preparerCarte(main, date, aujourdhui);
   }
-  // Lance le retournement quand l'image de la carte est prête (sinon l'animation saccade).
-  function preparerCarte(main) {
-    var t = main.querySelector(".temoin.anim-carte");
-    if (!t) return;
-    var img = t.querySelector("img");
-    function go() {
-      requestAnimationFrame(function () {
-        // Décalage entre la place finale de la carte et le centre de l'écran.
-        var r = t.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
-        var sc = Math.min(1.12, (vh * 0.78) / r.height);
-        t.style.setProperty("--dx", Math.round(vw / 2 - (r.left + r.width / 2)) + "px");
-        t.style.setProperty("--dy", Math.round(vh / 2 - (r.top + r.height / 2)) + "px");
-        t.style.setProperty("--s", sc.toFixed(3));
-        t.classList.add("pret");
+  // La carte du jour se pose face cachée : la personne la retourne elle-même (clic, tap, Entrée ou Espace).
+  // Une fois retournée, elle le reste pour la journée. Les jours passés s'affichent carte retournée.
+  function preparerCarte(main, date, aujourdhui) {
+    var jour = main.querySelector(".jour.carte-cachee");
+    if (!jour) return;
+    var temoin = jour.querySelector(".temoin"), bouton = temoin.querySelector(".flip");
+    var cle = "tirage-retourne", deja = false;
+    try { deja = localStorage.getItem(cle) === date; } catch (e) {}
+    if (!aujourdhui || deja) { reveler(true); return; }
+    bouton.addEventListener("click", function () { reveler(false); }, { once: true });
+
+    function reveler(direct) {
+      jour.classList.remove("carte-cachee");
+      jour.classList.add(direct ? "carte-revelee" : "carte-retournee");
+      var img = bouton.querySelector(".face-avant img");
+      bouton.setAttribute("aria-label", img ? img.alt : "Carte du jour");
+      bouton.setAttribute("tabindex", "-1");
+      bouton.setAttribute("aria-disabled", "true");
+      if (!direct) {
+        try { localStorage.setItem(cle, date); } catch (e) {}
+        var h1 = jour.querySelector("h1");
+        if (h1) { h1.setAttribute("tabindex", "-1"); setTimeout(function () { h1.focus({ preventScroll: true }); }, 1400); }
+      }
+      reflet();
+    }
+    // Reflet de lumière qui suit la souris ou le doigt sur la carte révélée, avec une légère inclinaison.
+    function reflet() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      temoin.addEventListener("pointermove", function (ev) {
+        var r = temoin.getBoundingClientRect();
+        var x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+        temoin.style.setProperty("--rx", (x * 100).toFixed(1) + "%");
+        temoin.style.setProperty("--ry", (y * 100).toFixed(1) + "%");
+        temoin.style.setProperty("--tx", ((x - 0.5) * 8).toFixed(2) + "deg");
+        temoin.style.setProperty("--ty", ((0.5 - y) * 8).toFixed(2) + "deg");
+        temoin.classList.add("lumiere");
+      });
+      temoin.addEventListener("pointerleave", function () {
+        temoin.classList.remove("lumiere");
+        temoin.style.setProperty("--tx", "0deg"); temoin.style.setProperty("--ty", "0deg");
       });
     }
-    if (!img || img.complete) { go(); return; }
-    var fait = false;
-    function once() { if (!fait) { fait = true; go(); } }
-    (img.decode ? img.decode() : Promise.reject()).then(once, function () { img.addEventListener("load", once); img.addEventListener("error", once); });
-    setTimeout(once, 1500);
   }
 
   /* ---------- Événements astro ---------- */
@@ -220,6 +340,7 @@
     function afficher(page, focus) {
       var debut = (page - 1) * PAR_PAGE;
       el.innerHTML = passes.slice(debut, debut + PAR_PAGE).map(function (j, i) {
+        dateCiel = j.date;
         var vignette = j.carte ? miniCarte(j.carte) : lame("mini v3", "", "");
         return '<li class="apparait" style="animation-delay:' + (0.05 + i * 0.06).toFixed(2) + 's"><a class="archive" href="./?date=' + j.date + '">' + vignette +
           '<span class="infos-arch"><span class="surtitre">' + formatDate(j.date, { jour: false }) + " · " + esc(j.moment) + '</span><span class="nom-carte">' + fr(j.carte ? j.carte.nom : j.titre || j.moment) + '</span><span class="sous">' + fr(j.titre || "Retirage") + "</span></span></a></li>";
@@ -279,6 +400,8 @@
 
   /* ---------- Démarrage ---------- */
   menu();
+  // Dos de carte écrits dans les pages (confirmation) : ciel du jour
+  Array.prototype.forEach.call(document.querySelectorAll(".lame"), function (l) { if (!l.querySelector(".ciel")) l.insertAdjacentHTML("afterbegin", cielSVG(maintenant().date)); });
   var c = document.querySelector("[data-contact]");
   if (c && CFG.contact) { c.href = "mailto:" + CFG.contact; c.hidden = false; }
   var page = document.body.getAttribute("data-page");
