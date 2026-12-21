@@ -168,6 +168,12 @@
     else main.innerHTML = rendreQuotidien(e, jours, aujourdhui);
     if (e) document.title = (aujourdhui ? "Aujourd'hui" : formatDate(date, { jour: false })) + " · " + (e.type === "fort" ? (e.carte ? e.carte.nom : e.moment) : "Tirage du jour");
     main.classList.remove("chargement");
+    // Sur un jour passé, « Aujourd'hui » n'est plus la page active : c'est une archive des événements astro.
+    if (!aujourdhui) {
+      var lienAuj = document.querySelector('.nav a[href="./"]'), lienEv = document.querySelector('.nav a[href="precedents.html"]');
+      if (lienAuj) lienAuj.removeAttribute("aria-current");
+      if (lienEv && e && e.type === "fort") lienEv.setAttribute("aria-current", "page");
+    }
     preparerCarte(main);
   }
   // Lance le retournement quand l'image de la carte est prête (sinon l'animation saccade).
