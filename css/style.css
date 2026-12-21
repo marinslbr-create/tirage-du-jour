@@ -485,17 +485,18 @@ body[data-page="accueil"] main{padding-top:8px}
 .section-filet.tirage .col-gauche{max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
 .section-filet.tirage .col-gauche h2{font-size:34px}
 .section-filet.tirage .positions{justify-content:center}
-/* Encart d'inscription, centré après la question */
-.encart-inscription{border-top:1px solid var(--filet);padding-top:72px;display:flex;justify-content:center}
-.encart{width:100%;max-width:460px;padding:36px 32px 32px;border:1px solid rgba(207,207,230,0.4);border-radius:10px;display:flex;flex-direction:column;gap:14px;text-align:center;background:var(--encre)}
-.encart h2{margin:0;font-family:var(--f-texte);font-weight:400;font-size:30px;line-height:1.2;color:var(--lune)}
-.encart p{margin:0;font-size:16px;line-height:1.55;color:var(--texte-calme)}
-.encart input[type=email]{font:inherit;font-size:16px;color:var(--texte);background:var(--encre-2);border:1px solid rgba(207,207,230,0.4);border-radius:6px;padding:14px 16px;min-height:50px;margin-top:6px}
-.encart input[type=email]::placeholder{color:var(--placeholder)}
-.encart input[type=email]:focus{outline:none;border-color:var(--wisteria)}
-.encart .accord{text-align:left}
+/* À recevoir : l'inscription, centrée après la question, comme les autres sections (filet, surtitre, titre) */
+.encart-inscription{border-top:1px solid var(--filet);padding:40px 0 24px;display:flex;justify-content:center}
+.encart{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.encart h2{margin:0;font-family:var(--f-texte);font-weight:400;font-size:34px;line-height:1.2;color:var(--lune)}
+.encart p{margin:0;max-width:460px;font-size:16px;line-height:1.55;color:var(--texte-calme)}
+.ligne-email{display:flex;gap:12px;width:100%;margin-top:12px}
+.ligne-email input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--texte);background:transparent;border:0;border-bottom:1px solid rgba(207,207,230,0.5);border-radius:0;padding:12px 2px;min-height:50px}
+.ligne-email input[type=email]::placeholder{color:var(--placeholder)}
+.ligne-email input[type=email]:focus{outline:none;border-bottom-color:var(--wisteria)}
+.ligne-email .bouton{flex:none}
+.encart .accord{text-align:left;align-self:flex-start}
 .encart .erreur:empty{display:none}
-.encart .bouton{width:100%}
 /* Pied de page : la navigation */
 .pied .marque{text-decoration:none}
 .pied nav a{text-decoration:none;color:var(--texte-calme);padding:10px 0}
@@ -514,8 +515,9 @@ body[data-page="accueil"] main{padding-top:8px}
   .couverture .chapeau{margin-top:28px;padding-top:40px}
   .couverture .chapeau::before{width:calc(100vw - 32px)}
   .section-filet.tirage .col-gauche h2{font-size:28px}
-  .encart-inscription{padding-top:48px}
-  .encart{padding:28px 20px 24px}
-  .encart h2{font-size:26px}
+  .encart-inscription{padding-top:28px}
+  .encart h2{font-size:28px}
+  .ligne-email{flex-direction:column}
+  .ligne-email .bouton{width:100%}
   .pied-in{flex-direction:column;align-items:flex-start}
 }
