@@ -10,17 +10,21 @@
 <meta property="og:description" content="Un tirage de Tarot de Marseille pour chaque moment du ciel : une carte, un tirage et une question pour écrire dans ton carnet.">
 <meta property="og:image" content="images/cartes/le-chariot.jpg">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=202612211730">
+<link rel="stylesheet" href="css/style.css?v=202612220900">
 </head>
 <body data-page="mentions">
 <svg class="grain-page" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header class="entete">
-  <div class="entete-in"><a class="logo" href="./">Tirage du jour</a></div>
+  <div class="conteneur"><a class="logo" href="./">Tirage du jour</a></div>
 </header>
 <main>
-
-<section class="texte-long">
-  <h1>Mentions légales</h1>
+<div class="conteneur">
+<section class="haut-page seul">
+  <h1 class="h1-page">Mentions légales</h1>
+</section>
+<section class="section">
+  <div class="gauche"><span class="surtitre">Le site</span></div>
+  <div class="droite texte-long">
   <h2>Éditrice du site</h2>
   <p>Ce site est édité à titre personnel par [NOM PRÉNOM], joignable à l'adresse [EMAIL DE CONTACT].</p>
   <h2>Hébergement</h2>
@@ -29,15 +33,20 @@
   <p>Ton adresse email sert uniquement à t'envoyer les tirages. Elle est conservée par Brevo (Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris), qui gère les envois, et n'est jamais revendue ni partagée. Tu peux te désinscrire à tout moment grâce au lien présent dans chaque email, et demander la suppression de tes données en écrivant à l'adresse ci-dessus.</p>
   <h2>Contenus</h2>
   <p>Les textes et les tirages sont proposés comme un cadre de réflexion et d'écriture. Ils n'ont aucune valeur prédictive, médicale ou de conseil.</p>
+  </div>
 </section>
+</div>
 </main>
 <footer class="pied">
-  <div class="pied-in">
-    <a class="marque" href="./">Tirage du jour</a>
-    <nav aria-label="Pied de page"><a href="precedents.html">Le calendrier du ciel</a><a href="concept.html">Le rituel</a><a href="mentions-legales.html" aria-current="page">Mentions légales</a><a data-contact hidden href="#">Contact</a></nav>
+  <div class="conteneur">
+    <div class="pied-ligne">
+      <a class="marque" href="./">Tirage du jour</a>
+      <nav aria-label="Pied de page"><a href="recevoir.html">Recevoir le tirage</a><a href="precedents.html">Le calendrier du ciel</a><a href="concept.html">Le rituel</a><a href="mentions-legales.html" aria-current="page">Mentions légales</a></nav>
+    </div>
+    <p class="mention">Les dates sont en heure de Paris. Les significations sont symboliques : c'est un cadre de réflexion, pas une prédiction.</p>
   </div>
 </footer>
-<script src="js/config.js?v=202612211730"></script>
-<script src="js/app.js?v=202612211730"></script>
+<script src="js/config.js?v=202612220900"></script>
+<script src="js/app.js?v=202612220900"></script>
 </body>
 </html>
