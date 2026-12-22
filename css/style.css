@@ -29,20 +29,19 @@ img{max-width:100%}
 button,a,input{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .grain-page{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.055;mix-blend-mode:screen;width:100%;height:100%}
-.masque{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .conteneur{width:100%;max-width:calc(var(--conteneur) + 48px);margin:0 auto;padding:0 24px}
 
-/* Typographie (DA-02) */
+/* Typographie : Fraunces pour le texte, blackletter pour les mots courts */
 .surtitre{display:block;margin:0;font-family:var(--f-texte);font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--text);font-variant-numeric:lining-nums}
 .h1-page{margin:0;font-family:var(--f-titre);font-weight:400;font-size:120px;line-height:.95;color:var(--text)}
-.h1-texte{margin:0;font-family:var(--f-texte);font-weight:600;font-size:clamp(2.5rem,5vw,4rem);line-height:1.05;color:var(--text);text-wrap:balance}
+.h1-texte{margin:0;max-width:900px;font-family:var(--f-texte);font-weight:600;font-size:clamp(2.5rem,5vw,4rem);line-height:1.05;color:var(--text);text-wrap:balance}
 .h2{margin:0;font-family:var(--f-texte);font-weight:600;font-size:34px;line-height:1.15;color:var(--text)}
 .legende{margin:0;font-size:16px;line-height:1.55;color:var(--text-muted);max-width:300px}
 .texte-jour{max-width:620px}
 .texte-jour p{margin:0 0 1em;font-size:21px;line-height:1.6}
 .texte-jour p:last-child{margin-bottom:0}
-/* Lettrine (DA-03) : collée à son mot, sur trois lignes */
+/* Lettrine : collée à son mot, sur trois lignes */
 .texte-jour p:first-child::first-letter{float:left;font-family:var(--f-titre);font-weight:400;font-size:104px;line-height:.8;margin:6px -4px 0 0;color:var(--text)}
 
 /* En-tête : le logo seul */
@@ -51,7 +50,7 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 .logo:hover{color:var(--text)}
 main{flex:1;width:100%}
 
-/* Formulaires (DA-04) : angles vifs, tokens seulement */
+/* Formulaires : angles vifs */
 .bouton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border:1px solid var(--text);border-radius:0;background:var(--text);color:var(--on-text);font-family:var(--f-texte);font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .bouton:hover{background:transparent;color:var(--text)}
 .bouton:disabled{opacity:.5;cursor:default}
@@ -70,7 +69,7 @@ main{flex:1;width:100%}
 .message-form.erreur{color:var(--text-muted)}
 .message-form.ok{color:var(--text)}
 
-/* Carte retournable (DA-05) : un seul composant pour le hero et le tirage */
+/* Carte retournable : un seul composant pour le hero et le tirage */
 .carte{position:relative;display:block;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;perspective:1200px}
 .carte .flip{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform var(--flip)}
 .carte[aria-pressed="true"] .flip{transform:rotateY(180deg)}
@@ -79,7 +78,7 @@ main{flex:1;width:100%}
 .carte:focus-visible{outline:none}
 .carte:focus-visible .face{outline:2px solid var(--text);outline-offset:3px}
 
-/* Dos constellation (DA-06) */
+/* Dos constellation */
 .dos{background:var(--surface);border:1px solid rgba(238,236,232,.24);color:var(--text)}
 .dos .cadre{position:absolute;inset:8px;border:1px solid rgba(238,236,232,.12)}
 .dos .ellipse{position:absolute;inset:12% 13%;border:1px solid rgba(238,236,232,.1);border-radius:50%}
@@ -88,7 +87,7 @@ main{flex:1;width:100%}
 .dos .etoile.premiere{width:9px;height:9px;box-shadow:0 0 10px currentColor}
 .dos .medaillon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:1px solid rgba(238,236,232,.3);background:var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--f-titre);font-size:30px;line-height:1;color:var(--text)}
 
-/* Hero (DA-07, DA-08) */
+/* Hero : carte du jour, titre géant derrière elle */
 .hero{position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 0 0;overflow-x:clip}
 .hero .scene{position:relative;width:100%;display:flex;justify-content:center}
 .carte-hero{position:relative;z-index:1;width:294px;height:504px}
@@ -98,32 +97,28 @@ main{flex:1;width:100%}
 .carte-hero .dos .ellipse{inset:12% 14%;border-color:rgba(238,236,232,.12)}
 .carte-hero .recto img{display:block;width:100%;height:100%;object-fit:cover}
 .titre-geant{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;font-family:var(--f-titre);font-weight:400;font-size:min(332px,calc(250vw / var(--n,10)));line-height:1;white-space:nowrap;color:var(--text);pointer-events:none}
-.titre-geant[hidden]{display:none}
 .titre-geant.entre{animation:geant .8s cubic-bezier(.2,.7,.2,1)}
 @keyframes geant{from{opacity:0;transform:translate(-50%,-50%) scale(.94)}}
 .indice{margin:20px 0 0;min-height:18px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--text);transition:opacity .2s}
 .indice.cache{opacity:0}
 
-/* Ligne date et événement (DA-09) */
+/* Ligne date et événement */
 .ligne-date{display:flex;flex-direction:column;gap:8px;margin-top:32px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .ligne-date .court{display:none}
 
 /* Haut de page des jours sans carte */
 .jour-titre{padding:40px 0 0}
-.jour-titre h1{margin:0}
-.titre-noir{font-family:var(--f-titre);font-weight:400;font-size:120px;line-height:.95}
-.titre-clair{font-family:var(--f-texte);font-weight:600;font-size:clamp(2.5rem,5vw,4rem);line-height:1.05;max-width:900px;text-wrap:balance}
 
-/* Grille asymétrique (DA-10) */
+/* Grille asymétrique : surtitre à gauche, contenu à droite */
 .section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;padding:88px 0;border-top:1px solid var(--line)}
 .section.premiere{margin-top:48px}
 .section .gauche{display:flex;flex-direction:column;gap:16px;min-width:0}
 .section .gauche .h2{margin-bottom:8px}
 .section .droite{min-width:0}
 
-/* Tirage (DA-11) */
+/* Tirage */
 .positions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.positions .pos{min-width:0}
+.positions li{min-width:0}
 .carte-pos{width:100%;aspect-ratio:7/12}
 .carte-pos .recto{background:var(--surface);border:1px solid rgba(238,236,232,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
 .carte-pos .num{font-family:var(--f-titre);font-size:44px;line-height:1;color:var(--text)}
@@ -136,20 +131,23 @@ main{flex:1;width:100%}
 .positions.croix .carte-pos .num{font-size:34px}
 .legende-mobile{display:none}
 
-/* À écrire (DA-12) */
+/* À écrire */
 .question-bloc{display:flex;flex-direction:column;gap:24px;padding-top:6px}
 .trait{display:block;width:40px;height:2px;background:var(--text)}
 .question{margin:0;font-size:48px;line-height:1.12;max-width:620px;color:var(--text)}
 
 .retour{margin:0;padding:24px 0 0;border-top:1px solid var(--line);font-size:15px}
+.action{margin:32px 0 0}
 
-/* Page Recevoir (DA-14) et pages de titre */
+/* Haut des pages : H1 et intro en deux colonnes alignées en bas */
 .haut-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;padding:72px 0 88px}
+.haut-page.large{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.haut-page.seul{grid-template-columns:minmax(0,1fr)}
 .haut-page .intro{margin:0 0 10px;font-size:21px;line-height:1.55;max-width:460px}
 .formulaire{display:flex;flex-direction:column;gap:24px;max-width:620px}
 .formulaire .bouton{align-self:flex-start}
 
-/* Footer global (DA-15) */
+/* Footer */
 .pied{border-top:1px solid var(--line);margin-top:88px}
 .pied .conteneur{padding-top:36px;padding-bottom:48px;display:flex;flex-direction:column;gap:28px}
 .pied-ligne{display:flex;justify-content:space-between;align-items:center;gap:24px}
@@ -179,11 +177,11 @@ main{flex:1;width:100%}
 .archive .nom-carte{font-family:var(--f-titre);font-size:30px;line-height:1.1}
 .archive .nom-carte.clair{font-family:var(--f-texte);font-weight:600;font-size:22px}
 .archive .sous{font-size:15px;color:var(--text-muted)}
-.pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:0;padding-top:20px}
+.pagination[hidden]{display:none}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:20px}
 .pagination button{font:inherit;font-size:15px;color:var(--text);background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pagination button:hover{color:var(--text-muted)}
 .pagination .pages{font-size:15px;letter-spacing:.08em;color:var(--text-muted)}
-.pagination .vide{min-width:1px}
 
 /* Le rituel */
 .rituel-intro{display:flex;flex-direction:column;gap:24px;padding:72px 0 88px}
@@ -204,12 +202,6 @@ main{flex:1;width:100%}
 .texte-long h2:first-child{margin-top:0}
 .texte-long p{margin:0;font-size:17px;line-height:1.65;color:var(--text-muted)}
 
-/* Confirmation */
-.confirmation .dos-seul{position:relative;width:160px;aspect-ratio:7/12;transform:rotate(-4deg)}
-.confirmation .dos-seul .dos{position:absolute;inset:0;border-radius:4px}
-.confirmation .ligne{margin:0;font-size:16px;line-height:1.5;color:var(--text-muted)}
-.confirmation .ligne strong{font-weight:600;color:var(--text)}
-
 /* Réduction des animations : pas de rotation, fondu de 200 ms entre les faces */
 @media (prefers-reduced-motion:reduce){
   .carte .flip,.carte[aria-pressed="true"] .flip{transform:none;transition:none}
@@ -222,7 +214,7 @@ main{flex:1;width:100%}
 
 /* Tablette */
 @media (max-width:1024px){
-  .h1-page,.titre-noir{font-size:96px}
+  .h1-page{font-size:96px}
 }
 
 /* Mobile (< 768 px) */
@@ -230,7 +222,7 @@ main{flex:1;width:100%}
   .conteneur{padding:0 16px}
   .entete .conteneur{padding-top:20px;padding-bottom:20px}
   .logo{font-size:22px}
-  .h1-page,.titre-noir{font-size:64px}
+  .h1-page{font-size:64px}
   .h2{font-size:26px}
   .legende{font-size:15px;max-width:none}
   .texte-jour p{font-size:18px}
@@ -254,11 +246,9 @@ main{flex:1;width:100%}
   .tirage .gauche .legende{display:none}
   .legende-mobile{display:block;margin-top:16px}
   .question{font-size:32px}
-  .haut-page{grid-template-columns:minmax(0,1fr);gap:20px;padding:40px 0 48px}
+  .haut-page,.haut-page.large{grid-template-columns:minmax(0,1fr);gap:20px;padding:40px 0 48px}
   .haut-page .intro{font-size:18px;margin:0}
-  .formulaire .bouton{align-self:stretch;width:100%}
   .bouton{width:100%}
-  .actions .bouton{width:100%}
   .pied{margin-top:48px}
   .pied .conteneur{padding-top:28px;padding-bottom:36px;gap:20px}
   .pied-ligne{flex-direction:column;align-items:flex-start;gap:16px}
@@ -272,7 +262,3 @@ main{flex:1;width:100%}
   .rituel-intro{padding:40px 0 48px}
   .rituel-intro p{font-size:18px}
 }
-/* Titres de page longs : colonne de titre plus large */
-.haut-page.large{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.haut-page.seul{grid-template-columns:minmax(0,1fr)}
-@media (max-width:767px){.haut-page.large{grid-template-columns:minmax(0,1fr)}}
